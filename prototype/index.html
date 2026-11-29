@@ -394,17 +394,17 @@ Goal: income + legacy</div></div>
     <div class="bars">
       <span class="bars-h">Answer quality vs. the full-context answer (5 = same advice), average of three tasks</span>
       <div class="bar"><span>Full client file (reference)</span><div class="t"><div class="f base" style="width:100%"></div></div><span class="v">5.00</span></div>
-      <div class="bar"><span>Names masked, rest exact</span><div class="t"><div class="f ok" style="width:95.4%"></div></div><span class="v">4.77</span></div>
-      <div class="bar"><span>Minimized (ours)</span><div class="t"><div class="f" style="width:61.6%"></div></div><span class="v">3.08</span></div>
-      <div class="bar"><span>No client data</span><div class="t"><div class="f bad" style="width:29.4%"></div></div><span class="v">1.47</span></div>
+      <div class="bar"><span>Names masked, rest exact</span><div class="t"><div class="f ok" style="width:94.8%"></div></div><span class="v">4.74</span></div>
+      <div class="bar"><span>Minimized (ours)</span><div class="t"><div class="f" style="width:59.8%"></div></div><span class="v">2.99</span></div>
+      <div class="bar"><span>No client data</span><div class="t"><div class="f bad" style="width:29.8%"></div></div><span class="v">1.49</span></div>
     </div>
     <div class="grid3">
-      <div class="card"><b>Masking names is nearly free.</b><p class="muted">73 of 90 answers were judged identical.</p></div>
-      <div class="card"><b>Minimizing costs about 1.7 points.</b><p class="muted">Most answers score 3: "same direction, missing specifics".</p></div>
-      <div class="card"><b>But the context does real work.</b><p class="muted">Minimized beats no data in 84 of 90 cases, never worse.</p></div>
+      <div class="card"><b>Masking names is nearly free.</b><p class="muted">69 of 90 answers were judged identical.</p></div>
+      <div class="card"><b>Minimizing costs about 1.7 points.</b><p class="muted">About half score 3: "same direction, missing specifics".</p></div>
+      <div class="card"><b>But the context does real work.</b><p class="muted">Minimized beats no data in 83 of 90 cases, never worse.</p></div>
     </div>
     <div class="how"><b>How</b><span>Same request answered 5 ways</span><i>→</i><span>a separate AI model compares each answer with the full-context one</span><i>→</i><span>score 1–5</span></div>
-    <p class="src">Source: EVALUATION.md §9. Gemini Flash answers, a separate Gemini Pro model judges; 30 clients × 3 tasks (meeting brief 2.83, concentration 2.67, income plan 3.73 under the task policy). Run before the portfolio-mix fix (PR #9).</p>
+    <p class="src">Source: EVALUATION.md §9. Gemini Flash answers, a separate Gemini Pro model judges; 30 clients × 3 tasks (meeting brief 2.53, concentration 2.70, income plan 3.73 under the task policy). Rerun after the portfolio-mix fix (PR #9).</p>
   </div>
 </section>
 
@@ -416,16 +416,16 @@ Goal: income + legacy</div></div>
       <div class="card">
         <h3>How we tested it (counterfactuals)</h3>
         <p>Ask for the same answer twice, changing one detail: make it coarser, swap in another client's value, or remove it. If the advice changes, the AI was using that detail.</p>
-        <p><b>Only 13 of 33</b> task-detail pairs matched what our policies assumed. Exact assets and cash needs changed <b>73–100%</b> of answers when coarsened.</p>
+        <p><b>Only 15 of 33</b> task-detail pairs matched what our policies assumed. Exact assets and cash needs changed <b>70 to 100%</b> of answers when coarsened.</p>
       </div>
       <div class="card bad">
         <h3>The trade-off, in one number</h3>
         <p>Sending meeting briefs everything the AI measurably uses would shrink a typical client's crowd from</p>
-        <div class="stat bad">42,986 → 2</div>
-        <p class="muted">76% of clients would fall below k = 10. Meeting briefs are where usefulness and privacy conflict most.</p>
+        <div class="stat bad">7,193 → 1</div>
+        <p class="muted">89.5% of clients would fall below k = 10. Meeting briefs are where usefulness and privacy conflict most.</p>
       </div>
     </div>
-    <p class="src">Source: COUNTERFACTUAL.md, Gemini run, 30 clients, separate judge; crowd sizes computed before the household and portfolio-mix fixes. Removing a field can look harmless because the model fills in a default; swaps show it still matters.</p>
+    <p class="src">Source: COUNTERFACTUAL.md, Gemini run, 30 clients, separate judge; rerun after the household and portfolio-mix fixes (PRs #3 and #9). Removing a field can look harmless because the model fills in a default; swaps show it still matters.</p>
   </div>
 </section>
 
@@ -444,7 +444,7 @@ Goal: income + legacy</div></div>
         </ul>
       </div>
     </div>
-    <p class="src">Source: COUNTERFACTUAL.md, Gemini Flash answers, Gemini Pro judges, 30 clients. Run before the portfolio-mix fix (PR #9).</p>
+    <p class="src">Source: COUNTERFACTUAL.md, Gemini Flash answers, Gemini Pro judges, 30 clients. Rerun after the portfolio-mix fix (PR #9).</p>
   </div>
 </section>
 
@@ -454,7 +454,7 @@ Goal: income + legacy</div></div>
     <h2>A client's sessions can be linked, even though the codes change every time</h2>
     <div class="grid2">
       <div style="display:grid;gap:10px">
-        <div class="big">95%</div>
+        <div class="big">93%</div>
         <p>of clients' meeting briefs from two different quarters were matched to each other, among 1,000 clients, by a few lines of code with no AI.</p>
       </div>
       <div class="card">
@@ -474,13 +474,13 @@ Goal: income + legacy</div></div>
     <span class="part">Result 8 · attacks over time</span>
     <h2>An assistant with memory learns its clients, and mixes them up</h2>
     <div class="grid3">
-      <div class="card warn"><div class="stat warn">37%</div><p>of returning clients were recognized from the agent's own notes (chance: 3%).</p></div>
-      <div class="card bad"><div class="stat bad">48%</div><p>of the time it attached a client to <b>someone else's</b> notes, so one client's facts could shape another client's advice.</p></div>
-      <div class="card bad"><div class="stat bad">23%</div><p>of clients were identifiable from everything disclosed across 4 quarters, vs. 3% from one session.</p></div>
+      <div class="card warn"><div class="stat warn">36%</div><p>of returning clients were recognized from the agent's own notes (chance: 3%).</p></div>
+      <div class="card bad"><div class="stat bad">49%</div><p>of the time it attached a client to <b>someone else's</b> notes, so one client's facts could shape another client's advice.</p></div>
+      <div class="card bad"><div class="stat bad">33%</div><p>of clients were identifiable from everything disclosed across 4 quarters, vs. none from one session.</p></div>
     </div>
-    <p class="lead">A rule of "never store client facts" brought recognition down to chance, but 21 of 120 stored "general lessons" still described a specific client.</p>
+    <p class="lead">A rule of "never store client facts" brought recognition down to chance, but 8 of 120 stored "general lessons" still described a specific client's portfolio.</p>
     <div class="how"><b>How</b><span>30 clients × 4 quarters, a different task each time</span><i>→</i><span>the agent keeps 80-word notes and must say which note is this client</span><i>→</i><span>we score its picks and what its notes reveal</span></div>
-    <p class="src">Source: MEMORY_AGENT.md. Gemini agent, 30 clients, 4 quarters, a different task each quarter. Run before the portfolio-mix fix (PR #9), when 47% of these clients held only cash and looked alike.</p>
+    <p class="src">Source: MEMORY_AGENT.md. Gemini agent, 30 clients, 4 quarters, a different task each quarter. Rerun after the portfolio-mix fix (PR #9); 6 of the 30 clients hold only cash.</p>
   </div>
 </section>
 
@@ -540,7 +540,7 @@ Goal: income + legacy</div></div>
         </ul></div>
       <div class="card warn"><h3>Partly</h3>
         <ul>
-          <li>Usefulness: 3.08 of 5, far better than no data, short of full context</li>
+          <li>Usefulness: 2.99 of 5, far better than no data, short of full context</li>
           <li>PII detection: 100% in known formats, 46% in third-party documents</li>
           <li>Memory rules lower exposure but still leak</li>
         </ul></div>
@@ -581,7 +581,7 @@ Goal: income + legacy</div></div>
         <ul>
           <li>No LPL data. Our clients' median portfolio is about $197K, far below LPL's; wealthier clients are rarer and easier to identify.</li>
           <li>Notes and chats are generated; real ones are messier.</li>
-          <li>One model family (Gemini) and 30 clients for the model tests, run before the portfolio-mix fix (PR #9).</li>
+          <li>One model family (Gemini) and 30 clients for the model tests.</li>
           <li>Answer quality judged by an AI, not yet by advisors.</li>
         </ul></div>
       <div class="card"><h3>What would help from LPL</h3>

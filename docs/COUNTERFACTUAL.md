@@ -63,19 +63,19 @@ The simulator's dependencies are known from its code, so the simulator run check
 
 ## What the Gemini run shows
 
-`gemini-3.8-flash` on Vertex AI answers and `gemini-3.1-pro-preview` judges, 30 clients, three core tasks, 2026-11-20 (`eval/results_counterfactual/gemini/`). Command: `python3 eval/run_counterfactual.py --backend gemini --n 30 --judge-model gemini-3.1-pro-preview`. All 2,790 judgments parsed.
+`gemini-3.8-flash` on Vertex AI answers and `gemini-3.1-pro-preview` judges, 30 clients, three core tasks (`eval/results_counterfactual/gemini/`). First run 2026-11-20; rerun 2026-11-28 on the merged code, with household counted in k (PR #3) and the wealth-matched portfolio data (PR #9). The bullets below describe the rerun. Command: `python3 eval/run_counterfactual.py --backend gemini --n 30 --judge-model gemini-3.1-pro-preview`. All 2,880 judgments parsed (the household field now has a "has dependents" level, adding 90).
 
-| | 10 clients, Flash judges itself (2026-11-06) | 30 clients, Pro judges (2026-11-20) |
-|---|---|---|
-| Null control (meeting brief / concentration / income plan) | 0% / 0% / 20% | 0% / 3% / 17% |
-| Measured needs that match `policy.py` | 18 of 33 | 13 of 33 |
-| Income plan median k, hand-coded vs. measured policy | 909 vs. 18 | 909 vs. 58 |
+| | 10 clients, Flash judges itself (2026-11-06) | 30 clients, Pro judges (2026-11-20) | Rerun on fixed data (2026-11-28) |
+|---|---|---|---|
+| Null control (meeting brief / concentration / income plan) | 0% / 0% / 20% | 0% / 3% / 17% | 0% / 3% / 23% |
+| Measured needs that match `policy.py` | 18 of 33 | 13 of 33 | 15 of 33 |
+| Income plan median k, hand-coded vs. measured policy | 909 vs. 18 | 909 vs. 58 | 908 vs. 2,519 |
 
-* **Null control:** the income plan answer still moves 17% of the time when only session tokens change, so its tolerance rises to 27% and its measured needs are the least reliable.
-* **The model uses more exact data than the policy sends, in every task.** Assets and liquidity are needed exactly, not as buckets (removal changed 73 to 100% of answers). Exact holdings matter for the meeting brief and concentration check (sectors or anonymized holdings changed 10 to 43%). This held with the stronger judge.
-* **Removing a field and changing its value still behave differently.** For the meeting brief, removing objective, risk or horizon changed 0% of answers, yet swapping in another client's value changed 97 to 100%. Concentration risk shows the same pattern (removal 7%, swap 97%). The model fills in a default when a field is missing, so those "drop" verdicts should not be trusted: keep objective, risk and horizon.
-* **Concentration is the clean case.** Age, location, occupation and household are unused (removal 0%, swap 3 to 20%), which matches the policy.
-* **Privacy cost, largest for the meeting brief.** Sending what the model measurably uses drops the meeting brief median k from 42,986 to 2, with 76% of clients below k = 10 and 49% unique. Concentration falls from 113,934 to 4,565 (7% below 10); income plan from 909 to 58 (20.5% below 10). The meeting brief is where answer quality and privacy conflict most.
+* **Null control:** the income plan answer still moves 23% of the time when only session tokens change, so its tolerance rises to 33% and its measured needs are the least reliable.
+* **The model uses more exact data than the policy sends, in every task.** Assets and liquidity are needed exactly, not as buckets (bucketing or removing them changed 70 to 100% of answers). Exact holdings matter for the meeting brief and concentration check (sectors or anonymized holdings changed 10 to 70%; 60 to 70% for the concentration check, up from 37 to 43% in the first run, likely because fewer clients now hold only cash). This held with the stronger judge and on the fixed data.
+* **Removing a field and changing its value still behave differently.** For the meeting brief, removing objective, risk or horizon changed 0% of answers, yet swapping in another client's value changed 93 to 100%. Concentration risk shows the same pattern (removal 0%, swap 93%). The model fills in a default when a field is missing, so those "drop" verdicts should not be trusted: keep objective, risk and horizon.
+* **Concentration is the clean case.** Age, location, occupation and household are unused (removal 0 to 10%, swap 0 to 7%), which matches the policy.
+* **Privacy cost, largest for the meeting brief.** Sending what the model measurably uses drops the meeting brief median k from 7,193 to 1, with 89.5% of clients below k = 10 and 58.5% unique (the hand-coded k is lower than in the first run, 42,986, mostly because household now counts in k). Concentration falls from 50,216 to 4,381 (3% below 10). For the income plan the measured policy is now coarser than the hand-coded one (age band; objective, risk and horizon dropped), so k rises from 908 to 2,519; but those drops are the untrustworthy "drop" verdicts above, and the income plan is the noisiest task. The meeting brief is where answer quality and privacy conflict most.
 
 The quality eval (EVALUATION.md section 9) is the other half of this trade: it measures how much worse answers get under the task policy, while this test measures which fields the answers lean on.
 
