@@ -4,6 +4,8 @@ For the industry context, project scope and expected outcomes, see the [project 
 
 Giving AI client context without exposing client data (DSI industry project p040 with LPL Financial).
 
+**Presentation:** [view the slides online](https://raw.githack.com/Chaitya0623/secure-context/main/prototype/index.html#1) (the whole story and results, use the arrow keys to move between slides) or try the [interactive walkthrough](https://raw.githack.com/Chaitya0623/secure-context/main/prototype/walkthrough.html). Both are rendered straight from `prototype/` on `main`.
+
 An advisor's AI assistant is more useful when it knows the client's goals, holdings and history, but sending the full client file to a model provider exposes far more than the task needs. This repo builds and evaluates a privacy-preserving context layer:
 
 1. **Detect** identifiers in structured fields and free-text advisor notes.
@@ -22,7 +24,7 @@ LPL client data is not available, so the evaluation runs on public datasets, eac
 |---|---|---|---|---|
 | Client profiles | [Finance-Agentic-AI/Financial-Advisory-Clients](https://hf.co/datasets/Finance-Agentic-AI/Financial-Advisory-Clients) | 5,000 clients | MIT | age, income, marital status, dependents, portfolio value, goal, horizon, risk tolerance, topics discussed, recommended products |
 | Population directory | [Census ACS PUMS 2023, 1-year](https://www.census.gov/programs-surveys/acs/microdata.html) (NY, NJ, CA, TX, FL, IL) | 978,284 adults | public domain | real age, state, local area (PUMA), occupation and income; the attacker's reference data for re-identification |
-| Wealth and portfolios | [Federal Reserve SCF 2022](https://www.federalreserve.gov/econres/scf_2022.htm) summary extract | 22,975 records | public domain | financial assets and portfolio mix, matched to each directory person by age, income and occupation |
+| Wealth and portfolios | [Federal Reserve SCF 2022](https://www.federalreserve.gov/econres/scf_2022.htm) summary extract | 22,975 records | public domain | financial assets and portfolio mix, matched to each directory person by age, income and occupation; each client's portfolio mix comes from an SCF household of similar age and wealth |
 | Request types | [bitext/Bitext-wealth-management-llm-chatbot-training-dataset](https://hf.co/datasets/bitext/Bitext-wealth-management-llm-chatbot-training-dataset) | 23,806 requests, 24 intents | CDLA-Sharing-1.0 | which client context each kind of request needs; realistic request text |
 | PII documents | [gretelai/synthetic_pii_finance_multilingual](https://hf.co/datasets/gretelai/synthetic_pii_finance_multilingual) (English test split) | 2,891 documents | Apache 2.0 | PII detection benchmark written by a third party |
 
