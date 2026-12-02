@@ -26,7 +26,7 @@ Command: `GOOGLE_CLOUD_PROJECT=<project> python3 eval/session_linking.py --n 50 
 | Concentration, sectors | 94% | 94% |
 | Meeting brief policy | 100% | 100% |
 
-The model missed 1 client with tickers or anonymized holdings and 3 with sectors; one miss in each was a NONE, the rest a wrong client. Before the portfolio fix the concentration contexts were at 88%,, with most misses answered NONE.
+The model missed 1 client with tickers or anonymized holdings and 3 with sectors; one miss in each was a NONE, the rest a wrong client. Before the portfolio fix the concentration contexts were at 88%, with most misses answered NONE.
 
 **Script against the whole book:**
 
