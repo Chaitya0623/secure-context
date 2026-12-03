@@ -49,6 +49,8 @@ Chance is 0.1%. Every condition keeps at least 99.4% of clients at k of 10 or mo
 | Today's meeting brief without the notes summary | 2.60 |
 | Firm-wide format | 2.13 |
 
+All three were answered and graded in the same run. The same brief scored 2.53 in `EVALUATION.md` section 9; answers were regenerated here, so the difference is run-to-run variation.
+
 **Model linker against lookalikes** (50 clients; each lineup holds the client and the 9 other clients the script scores as most similar, so chance is 10%):
 
 | Context | Model picks the right client | Lineup contexts identical to the client's |
