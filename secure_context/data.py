@@ -205,6 +205,11 @@ def _make_holdings(rng: random.Random, occ_cat: str, age: int, risk: str):
     return holdings
 
 
+def sector_mix_key(groups: dict) -> str:
+    """The sector weights the "sectors" holdings level sends, as one comparable key."""
+    return ";".join(f"{g}:{w}" for g, w in sorted(groups.items()) if w > 0)
+
+
 def holdings_summary(holdings):
     invested = [h for h in holdings if h.ticker != "CASH" and h.weight > 0]
     top = max(invested, key=lambda h: h.weight) if invested else next(h for h in holdings if h.ticker == "CASH")
@@ -213,7 +218,7 @@ def holdings_summary(holdings):
         groups[h.group] = groups.get(h.group, 0) + h.weight
     gname, gw = max(groups.items(), key=lambda kv: kv[1])
     return dict(top_ticker=top.ticker, top_weight=top.weight, top_group=top.group, top_single=top.single,
-                largest_group=gname, largest_group_weight=gw)
+                largest_group=gname, largest_group_weight=gw, sector_mix=sector_mix_key(groups))
 
 
 def make_population(n: int = 50_000, seed: int = 7) -> pd.DataFrame:

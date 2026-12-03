@@ -44,7 +44,8 @@ class KEngine:
         self.total = float(self.weights.sum()) if self.weights is not None else self.n
         p = pop
         bucket = pd.cut(p.aum, [-1, 1, 5, 10, 25, 1e12], right=False).astype(str)
-        sect = [p.largest_group, p.largest_group_weight.map(conc_bucket)]
+        # "sectors" sends every sector weight, so match on the full mix when the population records it
+        sect = [p.sector_mix] if "sector_mix" in p else [p.largest_group, p.largest_group_weight.map(conc_bucket)]
         self.codes = {
             ("age", "exact"): _codes([p.age]),
             ("age", "band"): _codes([p.age // 10]),
