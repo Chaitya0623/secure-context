@@ -1,0 +1,89 @@
+condition,field,level,share
+per-client firm k,age,exact,0.083
+per-client firm k,age,band,0.701
+per-client firm k,age,drop,0.216
+per-client firm k,aum,exact,0.108
+per-client firm k,aum,bucket,0.86
+per-client firm k,aum,drop,0.032
+per-client firm k,holdings,exact,0.096
+per-client firm k,holdings,anonymized,0.0
+per-client firm k,holdings,sectors,0.0
+per-client firm k,holdings,drop,0.904
+per-client firm k,household,exact,0.21
+per-client firm k,household,has_dependents,0.527
+per-client firm k,household,drop,0.263
+per-client firm k,objective,exact,0.819
+per-client firm k,objective,drop,0.181
+per-client firm k,risk,exact,0.423
+per-client firm k,risk,drop,0.577
+per-client firm k,horizon,exact,0.229
+per-client firm k,horizon,drop,0.771
+per-client firm k,liquidity,exact,0.0
+per-client firm k,liquidity,bucket,0.865
+per-client firm k,liquidity,drop,0.135
+firm-wide policy,age,exact,0.0
+firm-wide policy,age,band,0.938
+firm-wide policy,age,drop,0.062
+firm-wide policy,aum,exact,0.0
+firm-wide policy,aum,bucket,0.938
+firm-wide policy,aum,drop,0.062
+firm-wide policy,holdings,exact,0.0
+firm-wide policy,holdings,anonymized,0.0
+firm-wide policy,holdings,sectors,0.0
+firm-wide policy,holdings,drop,1.0
+firm-wide policy,household,exact,0.0
+firm-wide policy,household,has_dependents,0.0
+firm-wide policy,household,drop,1.0
+firm-wide policy,objective,exact,0.938
+firm-wide policy,objective,drop,0.062
+firm-wide policy,risk,exact,0.0
+firm-wide policy,risk,drop,1.0
+firm-wide policy,horizon,exact,0.0
+firm-wide policy,horizon,drop,1.0
+firm-wide policy,liquidity,exact,0.0
+firm-wide policy,liquidity,bucket,0.0
+firm-wide policy,liquidity,drop,1.0
+"per-client firm k, coarse holdings",age,exact,0.094
+"per-client firm k, coarse holdings",age,band,0.63
+"per-client firm k, coarse holdings",age,drop,0.276
+"per-client firm k, coarse holdings",aum,exact,0.04
+"per-client firm k, coarse holdings",aum,bucket,0.936
+"per-client firm k, coarse holdings",aum,drop,0.024
+"per-client firm k, coarse holdings",holdings,exact,0.0
+"per-client firm k, coarse holdings",holdings,anonymized,0.0
+"per-client firm k, coarse holdings",holdings,sectors,0.753
+"per-client firm k, coarse holdings",holdings,drop,0.247
+"per-client firm k, coarse holdings",household,exact,0.228
+"per-client firm k, coarse holdings",household,has_dependents,0.462
+"per-client firm k, coarse holdings",household,drop,0.31
+"per-client firm k, coarse holdings",objective,exact,0.753
+"per-client firm k, coarse holdings",objective,drop,0.247
+"per-client firm k, coarse holdings",risk,exact,0.333
+"per-client firm k, coarse holdings",risk,drop,0.667
+"per-client firm k, coarse holdings",horizon,exact,0.179
+"per-client firm k, coarse holdings",horizon,drop,0.821
+"per-client firm k, coarse holdings",liquidity,exact,0.0
+"per-client firm k, coarse holdings",liquidity,bucket,0.809
+"per-client firm k, coarse holdings",liquidity,drop,0.191
+"firm-wide policy, coarse holdings",age,exact,0.0
+"firm-wide policy, coarse holdings",age,band,0.874
+"firm-wide policy, coarse holdings",age,drop,0.126
+"firm-wide policy, coarse holdings",aum,exact,0.0
+"firm-wide policy, coarse holdings",aum,bucket,0.874
+"firm-wide policy, coarse holdings",aum,drop,0.126
+"firm-wide policy, coarse holdings",holdings,exact,0.0
+"firm-wide policy, coarse holdings",holdings,anonymized,0.0
+"firm-wide policy, coarse holdings",holdings,sectors,0.874
+"firm-wide policy, coarse holdings",holdings,drop,0.126
+"firm-wide policy, coarse holdings",household,exact,0.0
+"firm-wide policy, coarse holdings",household,has_dependents,0.874
+"firm-wide policy, coarse holdings",household,drop,0.126
+"firm-wide policy, coarse holdings",objective,exact,0.0
+"firm-wide policy, coarse holdings",objective,drop,1.0
+"firm-wide policy, coarse holdings",risk,exact,0.0
+"firm-wide policy, coarse holdings",risk,drop,1.0
+"firm-wide policy, coarse holdings",horizon,exact,0.0
+"firm-wide policy, coarse holdings",horizon,drop,1.0
+"firm-wide policy, coarse holdings",liquidity,exact,0.0
+"firm-wide policy, coarse holdings",liquidity,bucket,0.0
+"firm-wide policy, coarse holdings",liquidity,drop,1.0
