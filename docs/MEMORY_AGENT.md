@@ -49,6 +49,28 @@ By quarter 4 the helpful notes held exact assets for 53% of clients, exact age f
 * **Memory raises exposure, but much less than the logs do.** A note puts a few clients below k = 10 (3%) where no single session does, because it keeps facts from earlier tasks; for the typical client it is no more identifying than one session. It is far less identifying than the full session history (33% below k = 10), because 80 words cannot hold everything. The logs remain the larger risk (see `docs/SESSION_LINKING.md`).
 * **Banning client facts works, with a leak.** Recognition fell to about chance (2%) and no client fell below k = 10. But 8 of 120 "general lessons" still described the client's portfolio (for example, "clients with 100% cash allocations and near-term education goals"), so a written rule is not a guarantee. Before the portfolio fix it was 21 of 120.
 
+## Defense: the firm hands the agent the note
+
+The mix-ups come from asking the agent to work out who the client is. The firm already knows, so in this version the firm's own system looks up the client's note and passes only that note to the agent. The agent never sees other clients' notes and never has to match anyone. We also track what each request now sends to the provider: the session context plus the note that rides along with it.
+
+Command: add `--lookup firm --out memory_agent_firm`. Run 2026-12-03, same 30 clients, model and quarters. The agent-matching baseline was run again in the same session to get the per-request numbers (36.7% own entry, 46.7% another client's, 16.7% NEW; close to the run above). Files: `eval/results_real/memory_agent_firm_*.csv` and `memory_agent_rerun_*.csv`. All replies parsed.
+
+| Rule | Lookup | Returning sessions with another client's note | Note's median k by quarter 4 | Requests below k = 10 by quarter 4 | Notes keeping client detail |
+|---|---|---|---|---|---|
+| Helpful | Agent matches | 47% | 10,843 | 13% | most |
+| Helpful | **Firm looks up** | **0%** | **165** | **17%** | exact assets 90%, exact age 87% |
+| No client facts | Agent matches | 80% | 978,284 | 0% | 12 of 120 |
+| No client facts | **Firm looks up** | **0%** | **978,284** | **0%** | **1 of 120** |
+
+Each request's median k by quarter 4 was 87 for the helpful rule with firm lookup and 495 with the agent matching. For no client facts it stayed at the single-session level (about 12,000).
+
+* **Firm lookup ends the mix-ups.** No client ever saw another client's note. That removes the confidentiality and advice-quality failure in both rules.
+* **With the helpful rule it builds a profile, and the profile is sent each time.** The agent now always updates the right note, so the notes become accurate: by quarter 4 they held exact assets for 90% of clients and exact age for 87%. Every request carries that note, so a single request becomes more identifying (17% of clients below k = 10, against 0% for the session alone). Correct memory is a better profile than confused memory.
+* **Firm lookup plus no client facts is the combination that works.** No mix-ups, notes that keep nearly nothing about the client (1 of 120 versus 12 of 120 when the agent matched), and requests no more identifying than one session.
+* **If the agent needs client facts across sessions,** keep them in the firm's own system and put them through the same field policy and k check as the rest of the context, rather than letting the agent write free-text notes that bypass it.
+
+We did not measure whether the lessons-only notes make answers better or worse than no memory at all.
+
 ## Caveats
 
 30 clients, one model, one seed, and one memory design. The agent sees all entries; a retrieval-based memory could behave differently. A wrong match overwrites the other client's note, so early mix-ups can lower later recognition. A match counts as right if it picks the entry the client created, even if another client has since overwritten it. 6 of these 30 clients hold only cash, which makes them hard to tell apart. Giving clients more varied portfolios (14 all cash before the fix, 6 after) did not raise overall recognition, so look-alike portfolios are not the main reason the agent fails. We asked the agent to match clients; a product that never does so would have fewer mix-ups but might still accumulate facts. Retained facts are read by an LLM extractor, which was not hand-checked.
