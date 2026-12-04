@@ -1,228 +1,202 @@
 fields,pct_clients,size,reference,level
-age + location + occupation + holdings + marital,3.4,5,"Census directory (978,284)",coarse
-age + occupation + holdings + marital,2.2,4,"Census directory (978,284)",coarse
+occupation + holdings,19.6,2,"Census directory (978,284)",coarse
+age + occupation + holdings,13.2,3,"Census directory (978,284)",coarse
+age + location + occupation + holdings,10.8,4,"Census directory (978,284)",coarse
+age + occupation + holdings + marital,10.0,4,"Census directory (978,284)",coarse
+age + location + holdings,9.1,3,"Census directory (978,284)",coarse
+location + occupation + holdings,8.4,3,"Census directory (978,284)",coarse
+age + holdings + marital,8.0,3,"Census directory (978,284)",coarse
+location + occupation + holdings + marital,8.0,4,"Census directory (978,284)",coarse
+holdings + marital,7.7,2,"Census directory (978,284)",coarse
+age + location + holdings + marital,7.0,4,"Census directory (978,284)",coarse
+location + holdings,6.9,2,"Census directory (978,284)",coarse
+occupation + holdings + marital,6.9,3,"Census directory (978,284)",coarse
+location + holdings + marital,5.7,3,"Census directory (978,284)",coarse
+age + location + occupation + holdings + marital,5.5,5,"Census directory (978,284)",coarse
+age + holdings,5.5,2,"Census directory (978,284)",coarse
+holdings,5.3,1,"Census directory (978,284)",coarse
+aum + holdings,1.8,2,"Census directory (978,284)",coarse
+occupation + aum + holdings,1.1,3,"Census directory (978,284)",coarse
 age + location + occupation + marital,1.1,4,"Census directory (978,284)",coarse
+age + aum + holdings + marital,0.9,4,"Census directory (978,284)",coarse
+age + location + aum + holdings,0.9,4,"Census directory (978,284)",coarse
 age + location + occupation + aum + marital,0.8,5,"Census directory (978,284)",coarse
-age + occupation + holdings,0.7,3,"Census directory (978,284)",coarse
-location + occupation + aum + holdings + marital,0.5,5,"Census directory (978,284)",coarse
-age + location + occupation + aum + holdings,0.5,5,"Census directory (978,284)",coarse
-age + location + holdings + marital,0.4,4,"Census directory (978,284)",coarse
-age + location + occupation + holdings,0.3,4,"Census directory (978,284)",coarse
+age + occupation + aum + holdings,0.8,4,"Census directory (978,284)",coarse
+location + aum + holdings + marital,0.7,4,"Census directory (978,284)",coarse
+location + aum + holdings,0.7,3,"Census directory (978,284)",coarse
+location + occupation + aum + holdings + marital,0.7,5,"Census directory (978,284)",coarse
+aum + holdings + marital,0.6,3,"Census directory (978,284)",coarse
+location + occupation + aum + holdings,0.4,4,"Census directory (978,284)",coarse
+age + aum + holdings,0.4,3,"Census directory (978,284)",coarse
+occupation + aum + holdings + marital,0.3,4,"Census directory (978,284)",coarse
+age + location + occupation + aum + holdings,0.3,5,"Census directory (978,284)",coarse
 age + occupation + aum + holdings + marital,0.3,5,"Census directory (978,284)",coarse
-age + location + occupation + aum + holdings + marital,0.3,6,"Census directory (978,284)",coarse
-age + holdings + marital,0.3,3,"Census directory (978,284)",coarse
-occupation + holdings + marital,0.2,3,"Census directory (978,284)",coarse
-age + occupation + aum + holdings,0.2,4,"Census directory (978,284)",coarse
 age + occupation + marital,0.2,3,"Census directory (978,284)",coarse
-holdings,0.2,1,"Census directory (978,284)",coarse
-occupation + aum + holdings,0.1,3,"Census directory (978,284)",coarse
-age + aum + holdings + marital,0.1,4,"Census directory (978,284)",coarse
-location + aum + holdings + marital,0.1,4,"Census directory (978,284)",coarse
-age + location + aum + holdings + marital,0.1,5,"Census directory (978,284)",coarse
-age + location + aum + holdings,0.1,4,"Census directory (978,284)",coarse
+age + location + aum + holdings + marital,0.2,5,"Census directory (978,284)",coarse
 occupation + marital,0.1,2,"Census directory (978,284)",coarse
-location + occupation + holdings + marital,0.1,4,"Census directory (978,284)",coarse
 age + occupation + aum + marital,0.1,4,"Census directory (978,284)",coarse
-location + occupation + aum + holdings,0.1,4,"Census directory (978,284)",coarse
 location + occupation + aum + marital,0.1,4,"Census directory (978,284)",coarse
-occupation + aum + holdings + marital,0.1,4,"Census directory (978,284)",coarse
 occupation + aum + marital,0.1,3,"Census directory (978,284)",coarse
-age + location + holdings,71.8,3,"Census directory (978,284)",fine
+location + holdings,65.6,2,"Census directory (978,284)",fine
 age + location + aum,60.1,3,"Census directory (978,284)",fine
 location + occupation,58.5,2,"Census directory (978,284)",fine
 age + location + marital,53.6,3,"Census directory (978,284)",fine
+occupation + holdings,40.5,2,"Census directory (978,284)",fine
 age + occupation + aum,38.8,3,"Census directory (978,284)",fine
-location + aum + holdings,38.5,3,"Census directory (978,284)",fine
-age + occupation + holdings,37.1,3,"Census directory (978,284)",fine
 age + location + occupation,32.1,3,"Census directory (978,284)",fine
-location + occupation + holdings,26.6,3,"Census directory (978,284)",fine
+age + occupation + holdings,30.4,3,"Census directory (978,284)",fine
 location + occupation + aum,25.5,3,"Census directory (978,284)",fine
+aum + holdings,24.6,2,"Census directory (978,284)",fine
 age + occupation + marital,22.3,3,"Census directory (978,284)",fine
 location + aum + marital,22.3,3,"Census directory (978,284)",fine
-occupation + aum + holdings,19.6,3,"Census directory (978,284)",fine
+age + holdings,22.1,2,"Census directory (978,284)",fine
+age + aum + holdings,20.8,3,"Census directory (978,284)",fine
+occupation + aum + holdings,19.7,3,"Census directory (978,284)",fine
+age + location + holdings,19.1,3,"Census directory (978,284)",fine
+age + holdings + marital,17.9,3,"Census directory (978,284)",fine
 location + occupation + marital,16.3,3,"Census directory (978,284)",fine
-location + holdings + marital,16.1,3,"Census directory (978,284)",fine
-age + aum + holdings,14.2,3,"Census directory (978,284)",fine
-location + holdings,12.9,2,"Census directory (978,284)",fine
-age + occupation + holdings + marital,12.5,4,"Census directory (978,284)",fine
+location + aum + holdings,14.0,3,"Census directory (978,284)",fine
 location + aum,11.9,2,"Census directory (978,284)",fine
-age + aum + holdings + marital,10.6,4,"Census directory (978,284)",fine
-occupation + aum + holdings + marital,10.1,4,"Census directory (978,284)",fine
-age + occupation + aum + holdings,10.0,4,"Census directory (978,284)",fine
+occupation + holdings + marital,11.2,3,"Census directory (978,284)",fine
 occupation + aum + marital,9.7,3,"Census directory (978,284)",fine
-location + aum + holdings + marital,9.5,4,"Census directory (978,284)",fine
+location + holdings + marital,9.1,3,"Census directory (978,284)",fine
+location + occupation + holdings,8.7,3,"Census directory (978,284)",fine
 age + occupation + aum + marital,8.5,4,"Census directory (978,284)",fine
-occupation + holdings + marital,7.5,3,"Census directory (978,284)",fine
+holdings + marital,7.7,2,"Census directory (978,284)",fine
 age + location,7.5,2,"Census directory (978,284)",fine
-occupation + holdings,7.4,2,"Census directory (978,284)",fine
 age + occupation,6.8,2,"Census directory (978,284)",fine
-age + holdings + marital,6.4,3,"Census directory (978,284)",fine
 age + aum + marital,6.1,3,"Census directory (978,284)",fine
+age + aum + holdings + marital,5.8,4,"Census directory (978,284)",fine
 occupation + aum,5.4,2,"Census directory (978,284)",fine
+holdings,5.3,1,"Census directory (978,284)",fine
+aum + holdings + marital,4.5,3,"Census directory (978,284)",fine
+occupation + aum + holdings + marital,3.4,4,"Census directory (978,284)",fine
 location + occupation + aum + marital,3.3,4,"Census directory (978,284)",fine
-location + occupation + holdings + marital,3.2,4,"Census directory (978,284)",fine
-aum + holdings,2.9,2,"Census directory (978,284)",fine
-aum + holdings + marital,2.1,3,"Census directory (978,284)",fine
-age + occupation + aum + holdings + marital,1.6,5,"Census directory (978,284)",fine
-age + location + holdings + marital,1.5,4,"Census directory (978,284)",fine
+age + occupation + holdings + marital,2.5,4,"Census directory (978,284)",fine
 age + location + aum + marital,1.5,4,"Census directory (978,284)",fine
-age + holdings,1.2,2,"Census directory (978,284)",fine
-location + occupation + aum + holdings,1.0,4,"Census directory (978,284)",fine
+age + occupation + aum + holdings,1.3,4,"Census directory (978,284)",fine
+age + location + holdings + marital,1.2,4,"Census directory (978,284)",fine
 age + location + occupation + marital,1.0,4,"Census directory (978,284)",fine
+location + aum + holdings + marital,0.8,4,"Census directory (978,284)",fine
 occupation + marital,0.7,2,"Census directory (978,284)",fine
-holdings,0.4,1,"Census directory (978,284)",fine
 age + location + aum + holdings,0.4,4,"Census directory (978,284)",fine
+location + occupation + holdings + marital,0.4,4,"Census directory (978,284)",fine
 age + aum,0.3,2,"Census directory (978,284)",fine
 age + location + occupation + holdings,0.3,4,"Census directory (978,284)",fine
+age + occupation + aum + holdings + marital,0.1,5,"Census directory (978,284)",fine
 age + location + occupation + holdings + marital,0.1,5,"Census directory (978,284)",fine
-location + occupation + aum + holdings + marital,0.1,5,"Census directory (978,284)",fine
+location + occupation + aum + holdings,0.1,4,"Census directory (978,284)",fine
 age + location + occupation + aum,0.1,4,"Census directory (978,284)",fine
+holdings,64.4,1,"firm client book (1,000)",coarse
 age + location + occupation,39.5,3,"firm client book (1,000)",coarse
 location + occupation + dependents,35.8,3,"firm client book (1,000)",coarse
 age + occupation + dependents,35.0,3,"firm client book (1,000)",coarse
 age + occupation,34.9,2,"firm client book (1,000)",coarse
-age + occupation + holdings,32.1,3,"firm client book (1,000)",coarse
-location + occupation + holdings,30.6,3,"firm client book (1,000)",coarse
 age + occupation + marital,30.1,3,"firm client book (1,000)",coarse
-age + location + holdings + dependents,27.0,4,"firm client book (1,000)",coarse
-occupation + holdings + dependents,26.8,3,"firm client book (1,000)",coarse
+occupation + holdings,28.1,2,"firm client book (1,000)",coarse
 location + occupation + marital,26.2,3,"firm client book (1,000)",coarse
-age + location + holdings,25.2,3,"firm client book (1,000)",coarse
 location + occupation,23.6,2,"firm client book (1,000)",coarse
 occupation + marital,22.0,2,"firm client book (1,000)",coarse
-occupation + holdings + marital,22.0,3,"firm client book (1,000)",coarse
+age + holdings,21.6,2,"firm client book (1,000)",coarse
 age + location + marital,20.5,3,"firm client book (1,000)",coarse
-occupation + holdings,19.9,2,"firm client book (1,000)",coarse
 age + location + dependents,19.0,3,"firm client book (1,000)",coarse
-age + holdings + marital + dependents,18.7,4,"firm client book (1,000)",coarse
-location + occupation + holdings + marital,18.0,4,"firm client book (1,000)",coarse
 occupation + dependents,17.1,2,"firm client book (1,000)",coarse
-age + holdings + marital,16.2,3,"firm client book (1,000)",coarse
-age + holdings + dependents,15.2,3,"firm client book (1,000)",coarse
+location + holdings,16.2,2,"firm client book (1,000)",coarse
 age + location + marital + dependents,14.1,4,"firm client book (1,000)",coarse
-age + location + holdings + marital,13.6,4,"firm client book (1,000)",coarse
-location + occupation + holdings + dependents,13.5,4,"firm client book (1,000)",coarse
+holdings + dependents,13.9,2,"firm client book (1,000)",coarse
 occupation + marital + dependents,13.4,3,"firm client book (1,000)",coarse
 location + occupation + marital + dependents,13.3,4,"firm client book (1,000)",coarse
+holdings + marital,13.2,2,"firm client book (1,000)",coarse
 age + marital + dependents,13.1,3,"firm client book (1,000)",coarse
-occupation + holdings + marital + dependents,12.7,4,"firm client book (1,000)",coarse
-location + holdings + marital + dependents,12.2,4,"firm client book (1,000)",coarse
-location + holdings + dependents,11.6,3,"firm client book (1,000)",coarse
-location + holdings + marital,10.6,3,"firm client book (1,000)",coarse
-age + occupation + holdings + dependents,8.7,4,"firm client book (1,000)",coarse
 location + marital + dependents,8.7,3,"firm client book (1,000)",coarse
 age + location + occupation + dependents,8.3,4,"firm client book (1,000)",coarse
-age + location + holdings + marital + dependents,7.8,5,"firm client book (1,000)",coarse
 age + location + occupation + marital,7.7,4,"firm client book (1,000)",coarse
-holdings + marital + dependents,5.8,3,"firm client book (1,000)",coarse
-age + occupation + holdings + marital,5.8,4,"firm client book (1,000)",coarse
-age + location + occupation + holdings,5.4,4,"firm client book (1,000)",coarse
+location + holdings + dependents,7.2,3,"firm client book (1,000)",coarse
+age + location + holdings,6.5,3,"firm client book (1,000)",coarse
+location + occupation + holdings,5.6,3,"firm client book (1,000)",coarse
 age + occupation + marital + dependents,5.4,4,"firm client book (1,000)",coarse
+occupation + holdings + dependents,5.3,3,"firm client book (1,000)",coarse
 location + occupation + aum + marital,5.1,4,"firm client book (1,000)",coarse
+age + holdings + dependents,5.0,3,"firm client book (1,000)",coarse
+occupation + holdings + marital,4.6,3,"firm client book (1,000)",coarse
+holdings + marital + dependents,4.5,3,"firm client book (1,000)",coarse
+age + location + holdings + marital,4.5,4,"firm client book (1,000)",coarse
+location + holdings + marital,4.3,3,"firm client book (1,000)",coarse
+age + occupation + holdings,4.3,3,"firm client book (1,000)",coarse
 age + marital,4.1,2,"firm client book (1,000)",coarse
-occupation + aum + holdings + dependents,3.3,4,"firm client book (1,000)",coarse
+location + holdings + marital + dependents,3.6,4,"firm client book (1,000)",coarse
+age + holdings + marital,3.3,3,"firm client book (1,000)",coarse
 age + location + aum + marital + dependents,3.3,5,"firm client book (1,000)",coarse
 age + location + occupation + aum,3.2,4,"firm client book (1,000)",coarse
-location + aum + holdings + marital,3.1,4,"firm client book (1,000)",coarse
-age + holdings,3.0,2,"firm client book (1,000)",coarse
 age + occupation + aum + dependents,2.9,4,"firm client book (1,000)",coarse
-location + occupation + holdings + marital + dependents,2.8,5,"firm client book (1,000)",coarse
-occupation + aum + holdings + marital,2.6,4,"firm client book (1,000)",coarse
 age + location + aum + dependents,2.5,4,"firm client book (1,000)",coarse
 occupation + aum,2.5,2,"firm client book (1,000)",coarse
 age + location,2.3,2,"firm client book (1,000)",coarse
 location + aum + marital,2.2,3,"firm client book (1,000)",coarse
-location + aum + holdings + dependents,2.2,4,"firm client book (1,000)",coarse
-age + location + aum + holdings + marital,2.2,5,"firm client book (1,000)",coarse
-holdings + dependents,2.1,2,"firm client book (1,000)",coarse
-aum + holdings + marital + dependents,1.8,4,"firm client book (1,000)",coarse
-holdings + marital,1.8,2,"firm client book (1,000)",coarse
-age + location + aum + holdings,1.8,4,"firm client book (1,000)",coarse
 location + occupation + aum + marital + dependents,1.7,5,"firm client book (1,000)",coarse
 occupation + aum + dependents,1.7,3,"firm client book (1,000)",coarse
-location + occupation + aum + holdings,1.6,4,"firm client book (1,000)",coarse
-occupation + aum + holdings + marital + dependents,1.6,5,"firm client book (1,000)",coarse
-age + occupation + aum + holdings,1.6,4,"firm client book (1,000)",coarse
-age + occupation + aum + holdings + marital,1.5,5,"firm client book (1,000)",coarse
-location + occupation + aum + holdings + dependents,1.5,5,"firm client book (1,000)",coarse
+age + holdings + marital + dependents,1.5,4,"firm client book (1,000)",coarse
+occupation + holdings + marital + dependents,1.3,4,"firm client book (1,000)",coarse
 location + aum + dependents,1.2,3,"firm client book (1,000)",coarse
 location + marital,1.2,2,"firm client book (1,000)",coarse
 age + aum,1.2,2,"firm client book (1,000)",coarse
 location + aum,1.1,2,"firm client book (1,000)",coarse
 location + dependents,1.1,2,"firm client book (1,000)",coarse
-aum + holdings,1.0,2,"firm client book (1,000)",coarse
 age + aum + marital + dependents,0.9,4,"firm client book (1,000)",coarse
-age + location + occupation + aum + holdings,0.9,5,"firm client book (1,000)",coarse
-age + occupation + aum + holdings + dependents,0.9,5,"firm client book (1,000)",coarse
-occupation + aum + holdings,0.9,3,"firm client book (1,000)",coarse
+location + occupation + holdings + dependents,0.9,4,"firm client book (1,000)",coarse
 age + aum + marital,0.9,3,"firm client book (1,000)",coarse
-age + aum + holdings,0.9,3,"firm client book (1,000)",coarse
-age + location + aum + holdings + dependents,0.9,5,"firm client book (1,000)",coarse
-age + location + occupation + holdings + dependents,0.8,5,"firm client book (1,000)",coarse
-age + location + aum + holdings + marital + dependents,0.8,6,"firm client book (1,000)",coarse
+location + aum + holdings,0.9,3,"firm client book (1,000)",coarse
+location + occupation + holdings + marital,0.9,4,"firm client book (1,000)",coarse
+age + location + holdings + marital + dependents,0.8,5,"firm client book (1,000)",coarse
 aum + marital + dependents,0.8,3,"firm client book (1,000)",coarse
 age + occupation + aum + marital,0.8,4,"firm client book (1,000)",coarse
-age + aum + holdings + marital,0.8,4,"firm client book (1,000)",coarse
-location + occupation + aum + holdings + marital,0.8,5,"firm client book (1,000)",coarse
-age + occupation + holdings + marital + dependents,0.8,5,"firm client book (1,000)",coarse
+age + location + holdings + dependents,0.8,4,"firm client book (1,000)",coarse
 age + occupation + aum,0.8,3,"firm client book (1,000)",coarse
 occupation + aum + marital,0.7,3,"firm client book (1,000)",coarse
 location + occupation + aum + dependents,0.7,4,"firm client book (1,000)",coarse
+aum + holdings,0.7,2,"firm client book (1,000)",coarse
 age + location + aum + marital,0.7,4,"firm client book (1,000)",coarse
 aum + dependents,0.7,2,"firm client book (1,000)",coarse
-holdings,0.5,1,"firm client book (1,000)",coarse
-location + holdings,0.5,2,"firm client book (1,000)",coarse
 aum + marital,0.5,2,"firm client book (1,000)",coarse
 location + occupation + aum,0.4,3,"firm client book (1,000)",coarse
 marital + dependents,0.3,2,"firm client book (1,000)",coarse
 occupation,0.3,1,"firm client book (1,000)",coarse
+holdings,86.0,1,one advisor's book (150),coarse
 age + location,56.0,2,one advisor's book (150),coarse
 age + occupation,52.0,2,one advisor's book (150),coarse
 location + occupation,47.333333333333336,2,one advisor's book (150),coarse
-occupation + holdings,43.333333333333336,2,one advisor's book (150),coarse
 occupation + marital,40.666666666666664,2,one advisor's book (150),coarse
 occupation,37.333333333333336,1,one advisor's book (150),coarse
 age + marital,36.0,2,one advisor's book (150),coarse
 occupation + dependents,35.333333333333336,2,one advisor's book (150),coarse
-age + holdings,34.666666666666664,2,one advisor's book (150),coarse
 age + location + dependents,32.666666666666664,3,one advisor's book (150),coarse
 age + dependents,32.666666666666664,2,one advisor's book (150),coarse
-location + holdings + dependents,32.0,3,one advisor's book (150),coarse
 location + marital,30.666666666666668,2,one advisor's book (150),coarse
-age + location + holdings,30.0,3,one advisor's book (150),coarse
-age + holdings + marital,30.0,3,one advisor's book (150),coarse
 age + marital + dependents,28.666666666666668,3,one advisor's book (150),coarse
-location + holdings + marital,25.333333333333332,3,one advisor's book (150),coarse
 location + marital + dependents,23.333333333333332,3,one advisor's book (150),coarse
 age + location + marital,23.333333333333332,3,one advisor's book (150),coarse
-age + holdings + dependents,20.0,3,one advisor's book (150),coarse
-holdings + marital + dependents,20.0,3,one advisor's book (150),coarse
-location + holdings,18.666666666666668,2,one advisor's book (150),coarse
-holdings + dependents,16.0,2,one advisor's book (150),coarse
 occupation + marital + dependents,15.333333333333334,3,one advisor's book (150),coarse
+holdings + marital,13.333333333333334,2,one advisor's book (150),coarse
 location + occupation + dependents,12.0,3,one advisor's book (150),coarse
 age + location + aum,12.0,3,one advisor's book (150),coarse
-occupation + holdings + dependents,12.0,3,one advisor's book (150),coarse
 location + dependents,12.0,2,one advisor's book (150),coarse
-occupation + holdings + marital,10.666666666666666,3,one advisor's book (150),coarse
 location + occupation + marital,10.666666666666666,3,one advisor's book (150),coarse
-location + occupation + holdings,6.666666666666667,3,one advisor's book (150),coarse
-occupation + aum + holdings,6.0,3,one advisor's book (150),coarse
-holdings,6.0,1,one advisor's book (150),coarse
+age + holdings,7.333333333333333,2,one advisor's book (150),coarse
+occupation + holdings,6.0,2,one advisor's book (150),coarse
+location + holdings,6.0,2,one advisor's book (150),coarse
 location + aum + marital + dependents,6.0,4,one advisor's book (150),coarse
 occupation + aum + dependents,5.333333333333333,3,one advisor's book (150),coarse
-age + aum + holdings + dependents,5.333333333333333,4,one advisor's book (150),coarse
 occupation + aum + marital,5.333333333333333,3,one advisor's book (150),coarse
-aum + holdings + marital,5.333333333333333,3,one advisor's book (150),coarse
 age + aum + marital,5.333333333333333,3,one advisor's book (150),coarse
+location + holdings + dependents,4.666666666666667,3,one advisor's book (150),coarse
 aum,4.666666666666667,1,one advisor's book (150),coarse
+age + holdings + dependents,4.0,3,one advisor's book (150),coarse
 age + location + occupation,4.0,3,one advisor's book (150),coarse
+holdings + dependents,4.0,2,one advisor's book (150),coarse
 age,4.0,1,one advisor's book (150),coarse
+age + location + holdings,3.3333333333333335,3,one advisor's book (150),coarse
 age + occupation + marital,3.3333333333333335,3,one advisor's book (150),coarse
-location + holdings + marital + dependents,3.3333333333333335,4,one advisor's book (150),coarse
 dependents,2.6666666666666665,1,one advisor's book (150),coarse
 age + occupation + dependents,2.6666666666666665,3,one advisor's book (150),coarse
-age + occupation + holdings,2.6666666666666665,3,one advisor's book (150),coarse
 marital + dependents,2.0,2,one advisor's book (150),coarse
 marital,2.0,1,one advisor's book (150),coarse
-holdings + marital,2.0,2,one advisor's book (150),coarse

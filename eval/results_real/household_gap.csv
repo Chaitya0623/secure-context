@@ -1,11 +1,11 @@
 reference,variant,pct_k_below_min,pct_unique,median_k
-"Census directory (978,284)",marital status only,0.6,0.2,11085.0
-"Census directory (978,284)",household dropped (current k engine),0.2,0.2,36086.0
-"firm client book (1,000)",as sent: marital + dependents,59.099999999999994,8.7,8.0
-"firm client book (1,000)",marital status only,26.3,3.1,17.5
-"firm client book (1,000)",'has dependents' flag only,12.6,1.4000000000000001,23.0
-"firm client book (1,000)",household dropped (current k engine),5.8999999999999995,1.0999999999999999,61.0
-one advisor's book (150),as sent: marital + dependents,100.0,40.666666666666664,2.0
-one advisor's book (150),marital status only,93.33333333333333,22.0,4.0
-one advisor's book (150),'has dependents' flag only,84.0,7.333333333333333,4.0
-one advisor's book (150),household dropped (current k engine),48.0,3.3333333333333335,10.0
+"Census directory (978,284)",marital status only,25.2,8.4,81.5
+"Census directory (978,284)",household dropped (current k engine),12.1,3.8,339.0
+"firm client book (1,000)",as sent: marital + dependents,94.5,72.8,1.0
+"firm client book (1,000)",marital status only,90.10000000000001,59.3,1.0
+"firm client book (1,000)",'has dependents' flag only,91.2,55.2,1.0
+"firm client book (1,000)",household dropped (current k engine),86.0,44.2,2.0
+one advisor's book (150),as sent: marital + dependents,100.0,88.66666666666667,1.0
+one advisor's book (150),marital status only,100.0,84.66666666666667,1.0
+one advisor's book (150),'has dependents' flag only,100.0,81.33333333333333,1.0
+one advisor's book (150),household dropped (current k engine),93.33333333333333,73.33333333333333,1.0

@@ -10,7 +10,14 @@ The "sectors" holdings level sends every sector weight to the percent ("Cash 85%
 * `secure_context/real_data.py`: every Census person gets `sector_mix` from the same portfolio the client generator would give them (checked: 0 mismatches in 3,000 random people), and each client's row gets the client's own.
 * `secure_context/privacy.py`: the k engine matches holdings on `sector_mix` when the population has it, at the sectors, anonymized and exact levels (which stay nested). Without the column it falls back to the old behavior.
 
-`run_real.py --reuse-detection`, `run_combinations.py` and `run_redteam.py` were rerun on the full Census directory. The combinations study uses its own coarse definition of the sector detail and does not change. The Gemini experiments do not use the k engine for their headline numbers and were not rerun.
+`run_real.py --reuse-detection`, `run_combinations.py` and `run_redteam.py` were rerun on the full Census directory.
+
+Follow-ups after merging (2026-12-04):
+
+* `secure_context/combinations.py` had the same shortcut (largest sector and band) for the "sector mix" it calls the level task policies send. It now matches on `sector_mix` too, and its consistency check against `KEngine` (which had stopped matching once household was counted) includes marital status again; agreement is back to 100%. See `COMBINATIONS.md`: inside the firm's book, the sector mix alone now identifies 64% of clients.
+* The counterfactual crowd sizes were recomputed from the saved measured needs, without new model calls (`run_counterfactual.py --privacy-only`); see `COUNTERFACTUAL.md`.
+* `linking_defense.py` was rerun so its Census column counts the full mix.
+* The memory-agent crowd sizes (`MEMORY_AGENT.md`) and the median k columns of the Gemini answer-quality run were computed before the fix and were not recomputed; the session and all-disclosed figures there are likely understated. The Gemini scores, linking rates and attacker results do not depend on the k engine.
 
 ## What changes (fixed task policies are today's defaults)
 
@@ -36,4 +43,4 @@ Single-request adaptive usefulness: meeting brief 0.977 (was 1.000), concentrati
 * **Inside the firm, holdings detail identifies almost everyone.** Even the concentration check now singles out most clients within the firm's book.
 * **An alternative to counting it:** send the coarse form instead ("Largest: Cash, over 50%"). That keeps the old numbers true but gives the model less detail; `docs/LINKING_DEFENSE.md` uses this coarse form. This PR measures what is sent today and does not change what is sent.
 
-Docs, README and slides still quote the old numbers. Update them once the team agrees on the fix.
+README, `EVALUATION.md`, `COMBINATIONS.md`, `REDTEAM.md`, `COUNTERFACTUAL.md`, `LINKING_DEFENSE.md` and the slides now use these numbers.

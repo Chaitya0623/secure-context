@@ -1,26 +1,26 @@
 size,worst,median,reference,level
-1,0.2,0.0,"Census directory (978,284)",coarse
-2,0.2,0.0,"Census directory (978,284)",coarse
-3,0.8999999999999999,0.2,"Census directory (978,284)",coarse
-4,3.5999999999999996,0.6,"Census directory (978,284)",coarse
-5,7.6,2.15,"Census directory (978,284)",coarse
-6,9.1,9.1,"Census directory (978,284)",coarse
-1,0.4,0.0,"Census directory (978,284)",fine
-2,58.5,3.3000000000000003,"Census directory (978,284)",fine
-3,94.19999999999999,41.75,"Census directory (978,284)",fine
+1,5.3,0.0,"Census directory (978,284)",coarse
+2,24.9,0.0,"Census directory (978,284)",coarse
+3,38.7,6.2,"Census directory (978,284)",coarse
+4,54.300000000000004,25.2,"Census directory (978,284)",coarse
+5,68.2,51.45,"Census directory (978,284)",coarse
+6,68.60000000000001,68.60000000000001,"Census directory (978,284)",coarse
+1,5.3,0.0,"Census directory (978,284)",fine
+2,70.89999999999999,7.5,"Census directory (978,284)",fine
+3,95.8,66.95,"Census directory (978,284)",fine
 4,99.9,94.1,"Census directory (978,284)",fine
 5,100.0,99.45,"Census directory (978,284)",fine
 6,100.0,100.0,"Census directory (978,284)",fine
-1,0.5,0.0,"firm client book (1,000)",coarse
-2,35.199999999999996,2.3,"firm client book (1,000)",coarse
-3,81.69999999999999,22.400000000000002,"firm client book (1,000)",coarse
-4,99.0,64.9,"firm client book (1,000)",coarse
-5,100.0,95.39999999999999,"firm client book (1,000)",coarse
+1,64.4,0.0,"firm client book (1,000)",coarse
+2,92.7,4.1000000000000005,"firm client book (1,000)",coarse
+3,100.0,71.89999999999999,"firm client book (1,000)",coarse
+4,100.0,92.0,"firm client book (1,000)",coarse
+5,100.0,100.0,"firm client book (1,000)",coarse
 6,100.0,100.0,"firm client book (1,000)",coarse
 7,100.0,100.0,"firm client book (1,000)",coarse
-1,37.333333333333336,4.0,one advisor's book (150),coarse
-2,93.33333333333333,32.666666666666664,one advisor's book (150),coarse
-3,100.0,85.33333333333334,one advisor's book (150),coarse
+1,86.0,4.0,one advisor's book (150),coarse
+2,100.0,60.0,one advisor's book (150),coarse
+3,100.0,100.0,one advisor's book (150),coarse
 4,100.0,100.0,one advisor's book (150),coarse
 5,100.0,100.0,one advisor's book (150),coarse
 6,100.0,100.0,one advisor's book (150),coarse

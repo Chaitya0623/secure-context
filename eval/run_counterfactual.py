@@ -123,10 +123,20 @@ def main():
     ap.add_argument("--k-min", type=int, default=10)
     ap.add_argument("--synthetic", action="store_true", help="use the fully synthetic environment")
     ap.add_argument("--keep-answers", action="store_true", help="store answer text in raw.csv")
+    ap.add_argument("--privacy-only", action="store_true",
+                    help="recompute privacy.csv from a saved needs.csv (no model calls), e.g. after a k engine fix")
     args = ap.parse_args()
 
     simulated = args.backend == "simulated"
     n = args.n or (50 if simulated else 10)
+    if args.privacy_only:
+        out = ROOT / "eval" / "results_counterfactual" / args.backend.replace("/", "_")
+        needs = pd.read_csv(out / "needs.csv")
+        directory, book = real_data.load_real_environment(n_clients=max(n, 200))
+        privacy = privacy_of_policies(needs, book, KEngine(directory), args.k_min)
+        privacy.to_csv(out / "privacy.csv", index=False)
+        print(privacy[["task", "policy", "k_median", "pct_k_lt_min", "pct_unique"]].round(3).to_string(index=False))
+        return
     tasks = list(TASKS) if args.tasks == "all" else args.tasks.split(",")
     fields = args.fields.split(",") if args.fields else None
     llm = get_backend(args.backend, args.model)

@@ -430,7 +430,7 @@ const FIELDS=[
  {k:'location',label:'Location',levels:['exact','general','drop'],names:{exact:'City',general:'Region',drop:'Drop'},qi:1},
  {k:'occupation',label:'Occupation',levels:['exact','general','drop'],names:{exact:'Exact',general:'Category',drop:'Drop'},qi:1},
  {k:'aum',label:'Assets',levels:['exact','general','drop'],names:{exact:'Exact',general:'Bucket',drop:'Drop'},qi:1},
- {k:'holdings',label:'Holdings',levels:['exact','anon','general','drop'],names:{exact:'Tickers',anon:'Anonymized',general:'Sectors',drop:'Drop'},qi:1},
+ {k:'holdings',label:'Holdings',levels:['exact','anon','general','drop'],names:{exact:'Tickers',anon:'Anonymized',general:'Largest sector',drop:'Drop'},qi:1},
  {k:'household',label:'Household',levels:['exact','drop'],names:{exact:'Exact',drop:'Drop'}},
  {k:'objective',label:'Objective',levels:['exact','drop'],names:{exact:'Exact',drop:'Drop'}},
  {k:'risk',label:'Risk tolerance',levels:['exact','drop'],names:{exact:'Exact',drop:'Drop'}},
@@ -488,7 +488,7 @@ function withTokHTML(s){return esc(s).replace(/&lt;([A-Z]+_[0-9a-f]{3,6}[^&]*?)&
 function holdingsText(c,lvl){
   if(lvl==='exact')return c.holdings.map(h=>h.t==='CASH'?`Cash ${h.w}%`:`${h.t} (${h.n}) ${h.w}%`).join('; ');
   if(lvl==='anon'){let i=0;return c.holdings.map(h=>h.t==='CASH'?`Cash ${h.w}%`:`Position ${String.fromCharCode(65+i++)}: ${h.single?'single stock':'fund'}, ${h.g}, ${h.w}%`).join('; ')}
-  if(lvl==='general'){const g={};c.holdings.forEach(h=>g[h.g]=(g[h.g]||0)+h.w);return Object.entries(g).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${k} ${v}%`).join('; ')}
+  if(lvl==='general')return`Largest sector: ${c.gsec}, ${CONC_LBL[concB(c.gw)]}`;
   return null}
 function val(c,k,lvl){
   if(lvl==='drop')return null;const p=c.p;
@@ -575,7 +575,7 @@ function llmOutput(c,levels){
       out.push(levels.risk!=='drop'?`Risk profile: ${c.p.risk}. ${hs[0].single&&hs[0].w>20?'Single-stock exposure is above what this profile usually supports.':'Exposure is consistent with this profile.'}`:'Risk profile: not provided, so suitability is not assessed.');
       out.push(levels.liquidity!=='drop'?`Liquidity: ${c.p.liquidity}. Source it first from trims of the largest position, staged across two tax years.`:'Liquidity need: not provided.');
       if(levels.aum!=='drop')out.push(`Assets: ${val(c,'aum',levels.aum)}; dollar impact of a 10% move in the largest position is roughly ${(hs[0].w/10).toFixed(1)}% of assets.`);
-    }else if(L==='general'){out.push(`Only sector weights were provided (${holdingsText(c,'general')}).`,'Position-level concentration cannot be computed from this context. Ask for anonymized positions.')}
+    }else if(L==='general'){out.push(`Only the largest sector was provided (${holdingsText(c,'general')}).`,'Position-level concentration cannot be computed from this context. Ask for anonymized positions.')}
     else out.push('No holdings were provided, so the concentration check cannot be done.');
     out.push('',`Next step: share the trim schedule with ${email}.`);
   }

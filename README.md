@@ -59,20 +59,23 @@ What could not be measured without LPL data is listed in [docs/FUTURE_WORK.md](d
 
 | | Masking only | Task policy | Adaptive + ledger |
 |---|---|---|---|
-| Clients unique after one request | 98.2% | 0% to 2.0% by task | 0% |
-| Clients with k < 10 after 12 real-mix requests | n/a | 17.3% | 0% |
-| Task utility after 12 requests | 1.00 | 1.00 | 0.99 |
+| Clients with k < 10 after one request | 100% | 0% to 29.9% by task | 0% |
+| Clients unique after one request | 98.4% | 0% to 24.8% by task | 0% |
+| Clients with k < 10 after 12 real-mix requests | n/a | 52.1% | 0% |
+| Task utility after 12 requests | 1.00 | 1.00 | 0.97 |
 
 * **Masking is not enough:** with names and accounts tokenized, 98% of clients are still unique among almost a million real people.
 * **58% of real wealth-management requests need no client data** (Bitext intents), so the cheapest protection is to send nothing for them.
-* **Exposure compounds:** safe-looking single requests leave 17% of clients identifiable after 12; the exposure ledger keeps everyone at k of 10 or more with almost no utility cost.
+* **Fixed rules are not enough either:** the fixed task policies leave up to 30% of clients identifiable per request (portfolio reviews and meeting briefs, mostly through the full sector mix of holdings) and 52% after 12 requests. **The adaptive policy with the exposure ledger keeps every client at k of 10 or more** after 12 requests, at about 3% less utility (9% on the data-heavy tasks).
+* **Sessions can be linked, and it can be stopped:** a script links 93% of a client's meeting briefs across quarters among 1,000 clients despite rotating tokens; one brief format for every client cuts this to 3%, at about half the brief's detail ([docs/LINKING_DEFENSE.md](docs/LINKING_DEFENSE.md)).
+* **Agent memory is safe only when the firm holds it:** letting the firm look up the client's note ends mix-ups (47% to 0%), and keeping only general lessons stops the note from becoming a profile ([docs/MEMORY_AGENT.md](docs/MEMORY_AGENT.md)).
 * **The reference population decides everything:** against one advisor's 150-client book, 83% of clients are identifiable from an income-plan request that is safe against the general population. Minimization has to run inside the firm.
 * **Detection leaks on real-world text:** regex plus Presidio catch 46% of direct identifiers in third-party Gretel documents (addresses 9%).
 * **Transactions are the most identifying data:** one exact transaction singles out 99% of clients.
 * **Split storage with HMAC tokens blocked every key-based attack;** a plain SHA-256 of the SSN was brute-forced.
 * **Strategy protection:** binding queries to the advisor's real clients plus coarse answers kept every planted rule at chance after 2,000 queries.
 
-Full method and numbers: [docs/EVALUATION.md](docs/EVALUATION.md). Which fields each task actually needs, measured with counterfactuals: [docs/COUNTERFACTUAL.md](docs/COUNTERFACTUAL.md). Which fields are harmless alone but identifying together, and two gaps in how k is counted (household, crowd homogeneity): [docs/COMBINATIONS.md](docs/COMBINATIONS.md). Red-team stress test, where an attacker tries to extract PII through the whole pipeline over a conversation: [docs/REDTEAM.md](docs/REDTEAM.md). Hosted-model results (nvidia/gliner-PII, LLM answers, LLM attacker): `bash scripts/run_with_nvidia.sh`.
+Full method and numbers: [docs/EVALUATION.md](docs/EVALUATION.md). Which fields each task actually needs, measured with counterfactuals: [docs/COUNTERFACTUAL.md](docs/COUNTERFACTUAL.md). Which fields are harmless alone but identifying together, and gaps in how k is counted (household, crowd homogeneity): [docs/COMBINATIONS.md](docs/COMBINATIONS.md); the sector-mix fix to k and what it changed: [docs/SECTOR_MIX_K.md](docs/SECTOR_MIX_K.md). Red-team stress test, where an attacker tries to extract PII through the whole pipeline over a conversation: [docs/REDTEAM.md](docs/REDTEAM.md). Hosted-model results (nvidia/gliner-PII, LLM answers, LLM attacker): `bash scripts/run_with_nvidia.sh`.
 
 ## Try it
 

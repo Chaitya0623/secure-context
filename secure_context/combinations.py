@@ -23,6 +23,9 @@ from .policy import aum_bucket, conc_bucket
 
 
 def _sectors(p):
+    # the "sectors" level sends every sector weight, so match on the full mix when the population has it
+    if "sector_mix" in p:
+        return p.sector_mix.astype(str)
     return p.largest_group.astype(str) + "|" + p.largest_group_weight.map(conc_bucket).astype(str)
 
 

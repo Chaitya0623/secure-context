@@ -86,10 +86,11 @@ def main():
         f"one advisor's book ({len(adv):,})": (adv, np.arange(len(adv)), {k: v for k, v in BOOK_ATTRS.items() if k != "has_dependents"}),
     }
 
-    # Sanity check: on the meeting brief's fields this engine and KEngine agree exactly.
+    # Sanity check: on the meeting brief's fields this engine and KEngine agree exactly
+    # (KEngine matches household on what the Census records, marital status).
     eng = KEngine(directory)
     k_eng = np.array([eng.k(c, TASKS["meeting_prep"]["default"], effective=False) for c in clients])
-    agree = float((k_eng == k_for(directory, C.ATTRS, MEETING)[pidx]).mean())
+    agree = float((k_eng == k_for(directory, C.ATTRS, MEETING + ("marital",))[pidx]).mean())
 
     risk_rows, pair_rows, min_rows, size_rows = [], [], [], []
     summary = dict(data=str(DATA.relative_to(ROOT)), directory_rows=len(directory), clients=len(clients), k_min=kmin,

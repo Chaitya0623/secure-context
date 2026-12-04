@@ -3,62 +3,61 @@
   "directory_rows": 978284,
   "clients": 1000,
   "k_min": 10,
-  "agreement_with_kengine_meeting_prep": 0.002,
+  "agreement_with_kengine_meeting_prep": 1.0,
   "Census directory (978,284) [coarse]": {
-    "max_single_field_pct_k_below_min": 0.2,
-    "all_fields_pct_k_below_min": 9.1,
-    "clients_with_identifying_set_pct": 9.1,
+    "max_single_field_pct_k_below_min": 5.3,
+    "all_fields_pct_k_below_min": 68.60000000000001,
+    "clients_with_identifying_set_pct": 68.60000000000001,
     "smallest_set_size_distribution": {
-      "0": 909,
-      "1": 2,
-      "2": 1,
-      "3": 12,
-      "4": 30,
-      "5": 43,
-      "6": 3
+      "0": 314,
+      "1": 53,
+      "2": 229,
+      "3": 185,
+      "4": 164,
+      "5": 55
     },
     "top_minimal_sets": [
       {
-        "fields": "age + location + occupation + holdings + marital",
-        "pct_clients": 3.4,
-        "size": 5
-      },
-      {
-        "fields": "age + occupation + holdings + marital",
-        "pct_clients": 2.2,
-        "size": 4
-      },
-      {
-        "fields": "age + location + occupation + marital",
-        "pct_clients": 1.1,
-        "size": 4
-      },
-      {
-        "fields": "age + location + occupation + aum + marital",
-        "pct_clients": 0.8,
-        "size": 5
+        "fields": "occupation + holdings",
+        "pct_clients": 19.6,
+        "size": 2
       },
       {
         "fields": "age + occupation + holdings",
-        "pct_clients": 0.7,
+        "pct_clients": 13.2,
+        "size": 3
+      },
+      {
+        "fields": "age + location + occupation + holdings",
+        "pct_clients": 10.8,
+        "size": 4
+      },
+      {
+        "fields": "age + occupation + holdings + marital",
+        "pct_clients": 10.0,
+        "size": 4
+      },
+      {
+        "fields": "age + location + holdings",
+        "pct_clients": 9.1,
         "size": 3
       }
     ]
   },
   "Census directory (978,284) [fine]": {
-    "max_single_field_pct_k_below_min": 0.4,
+    "max_single_field_pct_k_below_min": 5.3,
     "all_fields_pct_k_below_min": 100.0,
     "clients_with_identifying_set_pct": 100.0,
     "smallest_set_size_distribution": {
-      "1": 4,
-      "2": 695,
-      "3": 301
+      "1": 53,
+      "2": 837,
+      "3": 110
     },
     "top_minimal_sets": [
       {
-        "fields": "age + location + holdings",
-        "pct_clients": 71.8,
-        "size": 3
+        "fields": "location + holdings",
+        "pct_clients": 65.6,
+        "size": 2
       },
       {
         "fields": "age + location + aum",
@@ -76,23 +75,27 @@
         "size": 3
       },
       {
-        "fields": "age + occupation + aum",
-        "pct_clients": 38.8,
-        "size": 3
+        "fields": "occupation + holdings",
+        "pct_clients": 40.5,
+        "size": 2
       }
     ]
   },
   "firm client book (1,000) [coarse]": {
-    "max_single_field_pct_k_below_min": 0.5,
+    "max_single_field_pct_k_below_min": 64.4,
     "all_fields_pct_k_below_min": 100.0,
     "clients_with_identifying_set_pct": 100.0,
     "smallest_set_size_distribution": {
-      "1": 8,
-      "2": 560,
-      "3": 410,
-      "4": 22
+      "1": 646,
+      "2": 318,
+      "3": 36
     },
     "top_minimal_sets": [
+      {
+        "fields": "holdings",
+        "pct_clients": 64.4,
+        "size": 1
+      },
       {
         "fields": "age + location + occupation",
         "pct_clients": 39.5,
@@ -112,24 +115,23 @@
         "fields": "age + occupation",
         "pct_clients": 34.9,
         "size": 2
-      },
-      {
-        "fields": "age + occupation + holdings",
-        "pct_clients": 32.1,
-        "size": 3
       }
     ]
   },
   "one advisor's book (150) [coarse]": {
-    "max_single_field_pct_k_below_min": 37.333333333333336,
+    "max_single_field_pct_k_below_min": 86.0,
     "all_fields_pct_k_below_min": 100.0,
     "clients_with_identifying_set_pct": 100.0,
     "smallest_set_size_distribution": {
-      "1": 74,
-      "2": 75,
-      "3": 1
+      "1": 141,
+      "2": 9
     },
     "top_minimal_sets": [
+      {
+        "fields": "holdings",
+        "pct_clients": 86.0,
+        "size": 1
+      },
       {
         "fields": "age + location",
         "pct_clients": 56.0,
@@ -146,11 +148,6 @@
         "size": 2
       },
       {
-        "fields": "occupation + holdings",
-        "pct_clients": 43.333333333333336,
-        "size": 2
-      },
-      {
         "fields": "occupation + marital",
         "pct_clients": 40.666666666666664,
         "size": 2
@@ -161,72 +158,72 @@
     {
       "reference": "Census directory (978,284)",
       "variant": "marital status only",
-      "pct_k_below_min": 0.6,
-      "pct_unique": 0.2,
-      "median_k": 11085.0
+      "pct_k_below_min": 25.2,
+      "pct_unique": 8.4,
+      "median_k": 81.5
     },
     {
       "reference": "Census directory (978,284)",
       "variant": "household dropped (current k engine)",
-      "pct_k_below_min": 0.2,
-      "pct_unique": 0.2,
-      "median_k": 36086.0
+      "pct_k_below_min": 12.1,
+      "pct_unique": 3.8,
+      "median_k": 339.0
     },
     {
       "reference": "firm client book (1,000)",
       "variant": "as sent: marital + dependents",
-      "pct_k_below_min": 59.099999999999994,
-      "pct_unique": 8.7,
-      "median_k": 8.0
+      "pct_k_below_min": 94.5,
+      "pct_unique": 72.8,
+      "median_k": 1.0
     },
     {
       "reference": "firm client book (1,000)",
       "variant": "marital status only",
-      "pct_k_below_min": 26.3,
-      "pct_unique": 3.1,
-      "median_k": 17.5
+      "pct_k_below_min": 90.10000000000001,
+      "pct_unique": 59.3,
+      "median_k": 1.0
     },
     {
       "reference": "firm client book (1,000)",
       "variant": "'has dependents' flag only",
-      "pct_k_below_min": 12.6,
-      "pct_unique": 1.4000000000000001,
-      "median_k": 23.0
+      "pct_k_below_min": 91.2,
+      "pct_unique": 55.2,
+      "median_k": 1.0
     },
     {
       "reference": "firm client book (1,000)",
       "variant": "household dropped (current k engine)",
-      "pct_k_below_min": 5.8999999999999995,
-      "pct_unique": 1.0999999999999999,
-      "median_k": 61.0
+      "pct_k_below_min": 86.0,
+      "pct_unique": 44.2,
+      "median_k": 2.0
     },
     {
       "reference": "one advisor's book (150)",
       "variant": "as sent: marital + dependents",
       "pct_k_below_min": 100.0,
-      "pct_unique": 40.666666666666664,
-      "median_k": 2.0
+      "pct_unique": 88.66666666666667,
+      "median_k": 1.0
     },
     {
       "reference": "one advisor's book (150)",
       "variant": "marital status only",
-      "pct_k_below_min": 93.33333333333333,
-      "pct_unique": 22.0,
-      "median_k": 4.0
+      "pct_k_below_min": 100.0,
+      "pct_unique": 84.66666666666667,
+      "median_k": 1.0
     },
     {
       "reference": "one advisor's book (150)",
       "variant": "'has dependents' flag only",
-      "pct_k_below_min": 84.0,
-      "pct_unique": 7.333333333333333,
-      "median_k": 4.0
+      "pct_k_below_min": 100.0,
+      "pct_unique": 81.33333333333333,
+      "median_k": 1.0
     },
     {
       "reference": "one advisor's book (150)",
       "variant": "household dropped (current k engine)",
-      "pct_k_below_min": 48.0,
-      "pct_unique": 3.3333333333333335,
-      "median_k": 10.0
+      "pct_k_below_min": 93.33333333333333,
+      "pct_unique": 73.33333333333333,
+      "median_k": 1.0
     }
   ],
   "inference_top": [
@@ -238,7 +235,12 @@
     {
       "known": "holdings",
       "inferred": "hidden: asset bucket",
-      "uncertainty_removed": 0.17951323652566634
+      "uncertainty_removed": 0.6811884754979952
+    },
+    {
+      "known": "holdings",
+      "inferred": "hidden: income band",
+      "uncertainty_removed": 0.2557329946908555
     },
     {
       "known": "occupation",
@@ -252,8 +254,8 @@
     },
     {
       "known": "holdings",
-      "inferred": "hidden: income band",
-      "uncertainty_removed": 0.08250304272359851
+      "inferred": "hidden: occupation group",
+      "uncertainty_removed": 0.11906370314280565
     },
     {
       "known": "occupation",
@@ -264,92 +266,87 @@
       "known": "age",
       "inferred": "hidden: occupation group",
       "uncertainty_removed": 0.06197495617432892
-    },
-    {
-      "known": "aum",
-      "inferred": "hidden: income band",
-      "uncertainty_removed": 0.04805394445104278
     }
   ],
   "crowd_homogeneity": [
     {
       "hidden": "state",
-      "clients_k_ok": 998,
+      "clients_k_ok": 879,
       "pct_disclosed": 0.0,
-      "attacker_accuracy": 28.95791583166333,
-      "majority_baseline": 28.95791583166333,
+      "attacker_accuracy": 31.058020477815703,
+      "majority_baseline": 28.213879408418656,
       "sent": "meeting brief"
     },
     {
       "hidden": "occupation group",
-      "clients_k_ok": 998,
-      "pct_disclosed": 3.406813627254509,
-      "attacker_accuracy": 21.142284569138276,
-      "majority_baseline": 12.925851703406813,
+      "clients_k_ok": 879,
+      "pct_disclosed": 5.915813424345847,
+      "attacker_accuracy": 22.070534698521048,
+      "majority_baseline": 13.42434584755404,
       "sent": "meeting brief"
     },
     {
       "hidden": "income band",
-      "clients_k_ok": 998,
-      "pct_disclosed": 2.004008016032064,
-      "attacker_accuracy": 36.573146292585164,
-      "majority_baseline": 31.663326653306612,
+      "clients_k_ok": 879,
+      "pct_disclosed": 13.196814562002276,
+      "attacker_accuracy": 45.62002275312855,
+      "majority_baseline": 33.90216154721274,
       "sent": "meeting brief"
     },
     {
       "hidden": "marital status",
-      "clients_k_ok": 998,
-      "pct_disclosed": 0.1002004008016032,
-      "attacker_accuracy": 49.298597194388776,
-      "majority_baseline": 57.014028056112224,
+      "clients_k_ok": 879,
+      "pct_disclosed": 3.4129692832764507,
+      "attacker_accuracy": 48.80546075085324,
+      "majority_baseline": 56.882821387940844,
       "sent": "meeting brief"
     },
     {
       "hidden": "state",
-      "clients_k_ok": 998,
+      "clients_k_ok": 929,
       "pct_disclosed": 0.0,
-      "attacker_accuracy": 28.95791583166333,
-      "majority_baseline": 28.95791583166333,
+      "attacker_accuracy": 29.494079655543597,
+      "majority_baseline": 28.632938643702904,
       "sent": "concentration check"
     },
     {
       "hidden": "occupation group",
-      "clients_k_ok": 998,
-      "pct_disclosed": 0.0,
-      "attacker_accuracy": 14.02805611222445,
-      "majority_baseline": 12.925851703406813,
+      "clients_k_ok": 929,
+      "pct_disclosed": 2.798708288482239,
+      "attacker_accuracy": 17.653390742734125,
+      "majority_baseline": 13.455328310010763,
       "sent": "concentration check"
     },
     {
       "hidden": "income band",
-      "clients_k_ok": 998,
-      "pct_disclosed": 0.0,
-      "attacker_accuracy": 38.677354709418836,
-      "majority_baseline": 31.663326653306612,
+      "clients_k_ok": 929,
+      "pct_disclosed": 14.208826695371368,
+      "attacker_accuracy": 39.720129171151775,
+      "majority_baseline": 32.93864370290635,
       "sent": "concentration check"
     },
     {
       "hidden": "marital status",
-      "clients_k_ok": 998,
-      "pct_disclosed": 0.0,
-      "attacker_accuracy": 57.014028056112224,
-      "majority_baseline": 57.014028056112224,
+      "clients_k_ok": 929,
+      "pct_disclosed": 2.4757804090419806,
+      "attacker_accuracy": 56.189451022604956,
+      "majority_baseline": 56.83530678148547,
       "sent": "concentration check"
     },
     {
       "hidden": "occupation group",
-      "clients_k_ok": 990,
-      "pct_disclosed": 3.2323232323232323,
-      "attacker_accuracy": 21.616161616161616,
-      "majority_baseline": 13.030303030303031,
+      "clients_k_ok": 623,
+      "pct_disclosed": 2.889245585874799,
+      "attacker_accuracy": 21.187800963081862,
+      "majority_baseline": 11.556982343499197,
       "sent": "five coarse fields"
     },
     {
       "hidden": "income band",
-      "clients_k_ok": 990,
-      "pct_disclosed": 4.848484848484849,
-      "attacker_accuracy": 36.666666666666664,
-      "majority_baseline": 31.818181818181817,
+      "clients_k_ok": 623,
+      "pct_disclosed": 10.272873194221509,
+      "attacker_accuracy": 48.635634028892454,
+      "majority_baseline": 36.43659711075441,
       "sent": "five coarse fields"
     }
   ]

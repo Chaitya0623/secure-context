@@ -15,16 +15,18 @@ Share of clients with k < 10 after one request (share unique in brackets), again
 
 | Task (share of real requests) | Masking only | Task policy | Adaptive |
 |---|---|---|---|
-| General question (58.4%) | 100% (98.2%) | 0% | 0% |
-| Portfolio review (16.5%) | 100% (98.2%) | 3.3% (2.0%) | 0%, utility 0.994 |
-| Transfer or withdrawal (8.4%) | 100% (98.2%) | 0% | 0% |
-| Retirement income (8.4%) | 100% (98.2%) | 0.3% (0%) | 0%, utility 1.00 |
-| Meeting brief (4.2%) | 100% (98.2%) | 0.6% (0.2%) | 0%, utility 0.9995 |
-| Concentration check (4.2%) | 100% (98.2%) | 0.4% (0.2%) | 0%, utility 0.999 |
+| General question (58.4%) | 100% (98.4%) | 0% | 0% |
+| Portfolio review (16.5%) | 100% (98.4%) | 29.9% (24.8%) | 0%, utility 0.938 |
+| Transfer or withdrawal (8.4%) | 100% (98.4%) | 0% | 0% |
+| Retirement income (8.4%) | 100% (98.4%) | 0.3% (0%) | 0%, utility 1.00 |
+| Meeting brief (4.2%) | 100% (98.4%) | 25.2% (8.4%) | 0%, utility 0.977 |
+| Concentration check (4.2%) | 100% (98.4%) | 7.1% (1.9%) | 0%, utility 0.967 |
 
-With names and accounts tokenized but everything else exact, 98.2% of clients are still unique among almost a million real people. **58% of real wealth-management requests need no client data at all** (Bitext intents such as fees, services, account setup), so the biggest single win is not sending context for them.
+With names and accounts tokenized but everything else exact, 98.4% of clients are still unique among almost a million real people. **58% of real wealth-management requests need no client data at all** (Bitext intents such as fees, services, account setup), so the biggest single win is not sending context for them.
 
 Household (marital status and dependents) counts toward k as of this version. Census records marital status, so it narrows the crowd for the general population; only the firm's own book also knows dependents. Before this change the meeting brief's household line was sent but not counted, which understated identifiability (see [COMBINATIONS.md](COMBINATIONS.md), section 2).
+
+Holdings are counted as the full sector mix, every sector weight to the percent, which is what the "sectors" and "anonymized" levels send. Until the fix in [SECTOR_MIX_K.md](SECTOR_MIX_K.md), k counted only the largest sector and a concentration band, and the fixed task policies looked far safer than they are: 0 to 3.3% below k = 10 per task, against 0 to 29.9% now. **Only the adaptive policy keeps every client at k of 10 or more for a single request**, at a usefulness cost of 2 to 6% on the tasks that send holdings.
 
 ### 2. Exposure accumulates across requests
 
@@ -32,11 +34,11 @@ Twelve requests per client drawn from the real Bitext request mix; the ledger as
 
 | After request | Task policy: k < 10 | Task policy: unique | Adaptive + ledger: k < 10 | Adaptive utility |
 |---|---|---|---|---|
-| 1 | 0.7% | 0.4% | 0% | 0.998 |
-| 4 | 6.2% | 3.1% | 0% | 0.995 |
-| 12 | 17.3% | 8.0% | 0% | 0.994 |
+| 1 | 7.2% | 4.7% | 0% | 0.984 |
+| 4 | 25.7% | 18.1% | 0% | 0.975 |
+| 12 | 52.1% | 38.1% | 0% | 0.966 |
 
-With only the three data-heavy tasks (meeting brief, concentration, income plan) the fixed policies reach 33.9% with k < 10 after 12 requests; the ledger holds 0% at utility 0.981. No request was refused in either case.
+With only the three data-heavy tasks (meeting brief, concentration, income plan) the fixed policies reach 71.0% with k < 10 after 12 requests; the ledger holds 0% at utility 0.911. Before the sector-mix fix these were 17.3% and 33.9%, at utility 0.994 and 0.981. No request was refused in either case.
 
 ### 3. Who the attacker compares against matters most
 
@@ -44,11 +46,11 @@ Same task policies, three reference populations:
 
 | Task | General population (978K) | Firm's client book (1,000) | One advisor's book (150) |
 |---|---|---|---|
-| Meeting brief: k < 10 | 0.6% | 59.1% | 100% |
-| Concentration check: k < 10 | 0.4% | 11.3% | 33.3% |
+| Meeting brief: k < 10 | 25.2% | 94.5% | 100% |
+| Concentration check: k < 10 | 7.1% | 65.1% | 83.3% |
 | Retirement income: k < 10 | 0.3% | 80.7% | 82.7% |
 
-A policy that looks safe against the general population can identify most clients to anyone who already knows they are clients of a given advisor (the advisor's assistant, a vendor serving one branch, an insider). The k floor should be set against the firm's own client base. This is the strongest argument for running minimization inside LPL, not at the model provider.
+Inside the firm, the fixed policies identify nearly every client that sends holdings; a policy that looks acceptable against the general population can identify most clients to anyone who already knows they are clients of a given advisor (the advisor's assistant, a vendor serving one branch, an insider). The k floor should be set against the firm's own client base. This is the strongest argument for running minimization inside LPL, not at the model provider.
 
 ### 4. PII detection on third-party documents
 
@@ -71,7 +73,7 @@ By type (regex + Presidio): emails 92%, SSNs 91%, credit cards 98%, IBANs 100%, 
 
 **Advisor queries.** All 1,000 simulated advisor requests contained a direct identifier (name or account) typed by the advisor; after the query sanitizer none remained, and the share with k < 10 from typed details (age, state, occupation, rough assets) fell from 2.3% to 0%.
 
-**Policy side channel.** The adaptive policy's choices predict which clients are rare (AUC 0.64 to 0.78, though rare clients are only 0.5% to 8% of the book). Using one uniform policy per task (the most generalized level any client needed) removes the signal but costs utility: 0.81 for meeting briefs, 0.43 for concentration, 0.59 for income estimates. In practice the generalization level should be chosen per cohort, not per client.
+**Policy side channel.** The adaptive policy's choices predict which clients are rare (AUC 0.62 to 0.77; clients the default would leave below k = 10 are 8% to 53% of the book). Using one uniform policy per task (the most generalized level any client needed) removes the signal but costs utility: 0.81 for meeting briefs, 0.29 for concentration, 0.59 for income estimates. [LINKING_DEFENSE.md](LINKING_DEFENSE.md) measures the same trade-off for session linking: one firm-wide format stops linking (93% to 3%), per-client formats do not. In practice the generalization level should be chosen per cohort, not per client.
 
 **Attribute inference.** Trained on 20,000 Census people, an attacker guesses the withheld occupation group 14 to 23% of the time against a 13% majority baseline (income and assets carry the signal). Region and age band were not inferable above chance.
 

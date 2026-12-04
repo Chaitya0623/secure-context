@@ -159,7 +159,7 @@ tr:last-child td{border-bottom:0}
     <h2>Removing names and account numbers is not enough</h2>
     <div class="grid2">
       <div style="display:grid;gap:10px">
-        <div class="big">98.2%</div>
+        <div class="big">98.4%</div>
         <p>of clients are still <b>the only person matching</b> what the AI saw, among 978,284 real adults, after names, SSNs and accounts were replaced with codes.</p>
       </div>
       <div class="card">
@@ -201,10 +201,10 @@ tr:last-child td{border-bottom:0}
     <p class="muted">One real client from our test book (39, California, works in computing). We add the details one at a time and count how many of 978,284 Census adults still match. Bar length is on a log scale.</p>
     <div class="grid2">
       <div class="bars funnel"><span class="bars-h">Exact details, as masking sends them</span><div class="bar"><span>Everyone (Census)</span><div class="t"><div class="f base" style="width:100.0%"></div></div><span class="v">978,284</span></div><div class="bar"><span>+ exact age: 39</span><div class="t"><div class="f warn" style="width:70.5%"></div></div><span class="v">16,611</span></div><div class="bar"><span>+ local area (Census PUMA)</span><div class="t"><div class="f bad" style="width:15.1%"></div></div><span class="v">8</span></div><div class="bar"><span>+ exact occupation</span><div class="t"><div class="f bad" style="width:0.6%"></div></div><span class="v">1</span></div></div>
-      <div class="bars funnel"><span class="bars-h">Broad details, as our meeting-brief policy sends them</span><div class="bar"><span>Everyone (Census)</span><div class="t"><div class="f base" style="width:100.0%"></div></div><span class="v">978,284</span></div><div class="bar"><span>+ age range: 30–39</span><div class="t"><div class="f ok" style="width:87.3%"></div></div><span class="v">170,555</span></div><div class="bar"><span>+ wealth bracket</span><div class="t"><div class="f ok" style="width:87.3%"></div></div><span class="v">168,948</span></div><div class="bar"><span>+ sector mix of holdings</span><div class="t"><div class="f ok" style="width:75.6%"></div></div><span class="v">33,713</span></div><div class="bar"><span>+ marital status</span><div class="t"><div class="f ok" style="width:67.5%"></div></div><span class="v">11,085</span></div></div>
+      <div class="bars funnel"><span class="bars-h">Broad details, as our meeting-brief policy sends them</span><div class="bar"><span>Everyone (Census)</span><div class="t"><div class="f base" style="width:100.0%"></div></div><span class="v">978,284</span></div><div class="bar"><span>+ age range: 30–39</span><div class="t"><div class="f ok" style="width:87.3%"></div></div><span class="v">170,555</span></div><div class="bar"><span>+ wealth bracket</span><div class="t"><div class="f ok" style="width:87.3%"></div></div><span class="v">168,948</span></div><div class="bar"><span>+ sector mix of holdings (every weight)</span><div class="t"><div class="f warn" style="width:49.6%"></div></div><span class="v">938</span></div><div class="bar"><span>+ marital status</span><div class="t"><div class="f warn" style="width:41.8%"></div></div><span class="v">317</span></div></div>
     </div>
-    <p class="lead">Across all 1,000 clients: exact age, local area and occupation leave <b>94%</b> identifiable; the four broad details leave <b>0.6%</b>.</p>
-    <p class="src">Computed with the k engine (secure_context/privacy.py) on the full Census directory after the household and portfolio fixes.</p>
+    <p class="lead">Across all 1,000 clients: exact age, local area and occupation leave <b>94%</b> identifiable; the four broad details still leave <b>25.2%</b>, mostly because the sector mix lists every weight.</p>
+    <p class="src">Computed with the k engine (secure_context/privacy.py) on the full Census directory after the household, portfolio and sector-mix fixes.</p>
   </div>
 </section>
 
@@ -280,18 +280,18 @@ Goal: income + legacy</div></div>
 <section class="slide" data-title="Result: per request">
   <div class="inner">
     <span class="part">Result 1 · does it protect?</span>
-    <h2>For a single request, minimizing keeps every client hidden</h2>
+    <h2>For a single request, only the adaptive policy keeps every client hidden</h2>
     <div class="bars">
       <span class="bars-h">Clients identifiable (k &lt; 10) after one request, vs. 978K people</span>
       <div class="bar"><span>Masking names only</span><div class="t"><div class="f bad" style="width:100%"></div></div><span class="v">100%</span></div>
-      <div class="bar"><span>Fixed task policy</span><div class="t"><div class="f warn" style="width:3.3%"></div></div><span class="v">0–3.3%</span></div>
+      <div class="bar"><span>Fixed task policy</span><div class="t"><div class="f warn" style="width:29.9%"></div></div><span class="v">0–29.9%</span></div>
       <div class="bar"><span>Adaptive policy (ours)</span><div class="t"><div class="f ok" style="width:0.6%"></div></div><span class="v">0%</span></div>
     </div>
     <div class="grid2">
       <div class="card ok"><div class="stat ok">58%</div><p>of real advisor requests (fees, services, account setup) need <b>no client data at all</b>. The cheapest protection is sending nothing.</p></div>
       <div class="card ok"><div class="stat ok">All blocked</div><p>Key attacks: looking up codes, joining the stores, linking codes across sessions. A plain hash of an SSN, by contrast, is cracked in 14 minutes.</p></div>
     </div>
-    <p class="src">Source: EVALUATION.md §1 and §6. 1,000 clients; the range covers six task types.</p>
+    <p class="src">Source: EVALUATION.md §1 and §6. 1,000 clients; the range covers six task types (meeting brief 25.2%, portfolio review 29.9%). The adaptive policy costs 2 to 6% of usefulness per task.</p>
   </div>
 </section>
 
@@ -300,15 +300,15 @@ Goal: income + legacy</div></div>
     <span class="part">Result 1 · how we got there</span>
     <h2>Safe requests add up; the running tally stops them from adding up to an identification</h2>
     <div class="grid2">
-      <figure class="fig"><img src="../eval/figures_real/cumulative_real_mix.png" alt="Line chart: share of clients with cumulative k below 10 over 12 requests. Fixed task policy rises to about 17%; adaptive policy with ledger stays at 0%."><figcaption>Share of clients identifiable from everything sent so far, request by request.</figcaption></figure>
+      <figure class="fig"><img src="../eval/figures_real/cumulative_real_mix.png" alt="Line chart: share of clients with cumulative k below 10 over 12 requests. Fixed task policy rises to about 52%; adaptive policy with ledger stays at 0%."><figcaption>Share of clients identifiable from everything sent so far, request by request.</figcaption></figure>
       <div class="card">
         <h3>How we tested it</h3>
         <p>Each client makes 12 requests drawn from the real mix of advisor requests (Bitext). We assume the AI provider can tell the requests are about the same client, and add up everything sent.</p>
-        <p><b>Fixed policies:</b> 0.7% identifiable after one request, <b>17.3%</b> after twelve.</p>
-        <p><b>Adaptive + tally:</b> <b>0%</b> after twelve, at almost no cost to usefulness (0.994 of 1).</p>
+        <p><b>Fixed policies:</b> 7.2% identifiable after one request, <b>52.1%</b> after twelve.</p>
+        <p><b>Adaptive + tally:</b> <b>0%</b> after twelve, at about 3% less usefulness (0.966 of 1).</p>
       </div>
     </div>
-    <p class="src">Source: EVALUATION.md §2. With only the three data-heavy tasks, fixed policies reach 33.9%.</p>
+    <p class="src">Source: EVALUATION.md §2. With only the three data-heavy tasks, fixed policies reach 71.0%, and the adaptive policy still holds 0% at 0.911 usefulness.</p>
   </div>
 </section>
 
@@ -316,7 +316,7 @@ Goal: income + legacy</div></div>
   <div class="inner">
     <span class="part">Our approach · how we got there</span>
     <h2>For every request, the adaptive policy picks the most useful option that keeps the crowd at 10 or more</h2>
-    <figure class="fig"><img src="../eval/figures_real/frontier.png" alt="Three scatter plots of privacy against usefulness for every combination of detail levels, one per task; masking-only sits at 100% identifiable, the task defaults near 0%."><figcaption>Each grey dot is one way of sending the task's details (exact, coarse or dropped, per field). Right is riskier; up is more useful. Masking only (red square) is useful but identifies everyone; the task default (orange) keeps nearly everyone hidden.</figcaption></figure>
+    <figure class="fig"><img src="../eval/figures_real/frontier.png" alt="Three scatter plots of privacy against usefulness for every combination of detail levels, one per task; masking-only sits at 100% identifiable, the task defaults between 7% and 30%."><figcaption>Each grey dot is one way of sending the task's details (exact, coarse or dropped, per field). Right is riskier; up is more useful. Masking only (red square) is useful but identifies everyone; the task default (orange) leaves up to 30% identifiable.</figcaption></figure>
     <p class="muted">The policy tries every combination of detail levels for the client in front of it, discards any that would leave fewer than 10 matching people (counting what was sent before), and keeps the most useful one. If none qualifies, the request is refused and nothing is sent.</p>
   </div>
 </section>
@@ -324,29 +324,29 @@ Goal: income + legacy</div></div>
 <section class="slide" data-title="Result: who is looking">
   <div class="inner">
     <span class="part">Result 2 · does it protect?</span>
-    <h2>But it depends on who is looking: inside the firm, the same brief identifies most clients</h2>
+    <h2>It also depends on who is looking: inside the firm, the same brief identifies nearly everyone</h2>
     <div class="bars">
       <span class="bars-h">Meeting brief: clients identifiable (k &lt; 10), by who the attacker compares against</span>
-      <div class="bar"><span>An outsider (978K people)</span><div class="t"><div class="f ok" style="width:0.6%"></div></div><span class="v">0.6%</span></div>
-      <div class="bar"><span>Someone at the firm (1,000 clients)</span><div class="t"><div class="f warn" style="width:59.1%"></div></div><span class="v">59.1%</span></div>
+      <div class="bar"><span>An outsider (978K people)</span><div class="t"><div class="f warn" style="width:25.2%"></div></div><span class="v">25.2%</span></div>
+      <div class="bar"><span>Someone at the firm (1,000 clients)</span><div class="t"><div class="f bad" style="width:94.5%"></div></div><span class="v">94.5%</span></div>
       <div class="bar"><span>Someone serving one advisor (150 clients)</span><div class="t"><div class="f bad" style="width:100%"></div></div><span class="v">100%</span></div>
     </div>
     <p class="lead">An AI assistant serving one advisor, a vendor serving one branch, or an employee only needs to tell apart that advisor's clients. <b>Privacy checks must run inside the firm, against its own client base.</b></p>
     <div class="how"><b>How</b><span>Take what the meeting-brief policy sends</span><i>→</i><span>count matches in each of three crowds</span><i>→</i><span>share of clients with fewer than 10 matches</span></div>
-    <p class="src">Source: EVALUATION.md §3, task policy with household counted. The 150-client book is a random draw from the 1,000.</p>
+    <p class="src">Source: EVALUATION.md §3, fixed meeting-brief policy with household and the full sector mix counted. The 150-client book is a random draw from the 1,000.</p>
   </div>
 </section>
 
 <section class="slide" data-title="Combinations: how we tested">
   <div class="inner">
     <span class="part">Result 3 · does it protect? · how we got there</span>
-    <h2>Details that are harmless alone identify clients together</h2>
+    <h2>Broad details add up, and inside the firm one detail can be enough</h2>
     <div class="grid2">
       <figure class="fig"><img src="../eval/figures_real/combinations_by_size.png" alt="Line chart: share of clients identifiable against the number of broad details combined, for Census, firm book and one advisor's book."><figcaption>Worst combination of each size, broad details only.</figcaption></figure>
       <div class="card">
         <h3>How we tested it</h3>
         <p>We took seven broad details (age range, region, occupation group, wealth bracket, sector mix, marital status, dependents) and computed the crowd size for <b>every one of the 127 combinations</b>, in all three crowds.</p>
-        <p>Within the firm's 1,000 clients, any one detail identifies at most <b>0.5%</b>. The worst pair identifies <b>35%</b>, the worst three <b>82%</b>, and four identify nearly everyone.</p>
+        <p>Against the Census, the riskiest single detail (the sector mix) identifies <b>5.3%</b>, the worst pair <b>25%</b>, all six <b>69%</b>.</p><p>Within the firm's 1,000 clients, the sector mix alone identifies <b>64%</b>, the worst pair <b>93%</b>, and any three of the worst details identify everyone. Without holdings, the worst pair is age range + occupation group at <b>35%</b>.</p>
       </div>
     </div>
     <p class="src">Source: COMBINATIONS.md (eval/run_combinations.py), full Census directory.</p>
@@ -356,18 +356,19 @@ Goal: income + legacy</div></div>
 <section class="slide" data-title="Combinations: dangerous pairs">
   <div class="inner">
     <span class="part">Result 3 · does it protect?</span>
-    <h2>Occupation is the hub: paired with almost anything, it singles clients out</h2>
+    <h2>The holdings mix is the hub: alone or paired, it singles clients out</h2>
     <div class="grid2">
-      <figure class="fig"><img src="../eval/figures_real/combinations_network.png" alt="Network of details; thick edges from occupation to age, location, marital status, holdings and dependents show risky pairs within the firm's book."><figcaption>Within the firm's book: each line is a pair of details, thicker means more clients identified when both are sent.</figcaption></figure>
+      <figure class="fig"><img src="../eval/figures_real/combinations_network.png" alt="Network of details; thick edges from holdings to every other detail show risky pairs within the firm's book."><figcaption>Within the firm's book: each line is a pair of details, thicker means more clients identified when both are sent.</figcaption></figure>
       <div class="card">
         <h3>Riskiest pairs</h3>
         <ul>
-          <li>Age range + occupation group: <b>35%</b></li>
-          <li>Region + occupation group: <b>24%</b></li>
-          <li>Occupation + marital status: <b>22%</b></li>
+          <li>Occupation group + sector mix: <b>93%</b></li>
+          <li>Age range + sector mix: <b>86%</b></li>
+          <li>Region + sector mix: <b>81%</b></li>
+          <li>Without holdings: age range + occupation group, <b>35%</b></li>
         </ul>
         <h3>What this caught</h3>
-        <p>Meeting briefs sent household details (marital status, dependents) that the privacy check did not count. Counting them moved firm-level risk from 5.9% to <b>59.1%</b>. <span class="pill ok">Fixed</span></p>
+        <p>Two details the privacy check under-counted. <b>Household</b> (marital status, dependents) was not counted at all: counting it moved firm-level risk from 5.9% to 59.1%. <b>Holdings</b> were counted as the largest sector only, though every sector weight is sent: counting the full mix moved meeting briefs from 0.6% to <b>25.2%</b> against the Census, and to <b>94.5%</b> inside the firm. <span class="pill ok">Both fixed</span></p>
       </div>
     </div>
   </div>
@@ -421,11 +422,11 @@ Goal: income + legacy</div></div>
       <div class="card bad">
         <h3>The trade-off, in one number</h3>
         <p>Sending meeting briefs everything the AI measurably uses would shrink a typical client's crowd from</p>
-        <div class="stat bad">7,193 → 1</div>
-        <p class="muted">89.5% of clients would fall below k = 10. Meeting briefs are where usefulness and privacy conflict most.</p>
+        <div class="stat bad">95 → 1</div>
+        <p class="muted">90% of clients would fall below k = 10 (today's brief: 26.5%). Meeting briefs are where usefulness and privacy conflict most.</p>
       </div>
     </div>
-    <p class="src">Source: COUNTERFACTUAL.md, Gemini run, 30 clients, separate judge; rerun after the household and portfolio-mix fixes (PRs #3 and #9). Removing a field can look harmless because the model fills in a default; swaps show it still matters.</p>
+    <p class="src">Source: COUNTERFACTUAL.md, Gemini run, 30 clients, separate judge; rerun after the household and portfolio-mix fixes; crowd sizes recomputed after the sector-mix fix. Removing a field can look harmless because the model fills in a default; swaps show it still matters.</p>
   </div>
 </section>
 
@@ -461,11 +462,31 @@ Goal: income + legacy</div></div>
         <h3>Why</h3>
         <p>Goals, horizon, risk, age range and household rarely change, so together they act as a stable signature. Removing any single detail still leaves 85% or more linkable.</p>
         <h3>What helps</h3>
-        <p>Not keeping logs (zero data retention with the provider), and sending the stable profile only when a task truly needs it.</p>
+        <p>Not keeping logs (zero data retention with the provider). If logs must be kept: one brief format for every client (next slide).</p>
       </div>
     </div>
     <div class="how"><b>How</b><span>Each client's profile from two quarters, new codes, values drifted slightly</span><i>→</i><span>match each new session to the most similar old one</span><i>→</i><span>count correct matches</span></div>
     <p class="src">Source: SESSION_LINKING.md. A Gemini model given a lineup of 10 also picked the right client 100% of the time.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Defense: one brief format">
+  <div class="inner">
+    <span class="part">Result 7 · a defense</span>
+    <h2>Linking can be stopped, but only if every client's brief looks the same</h2>
+    <div class="bars">
+      <span class="bars-h">Meeting briefs linked across two quarters, among the firm's 1,000 clients</span>
+      <div class="bar"><span>Today's brief</span><div class="t"><div class="f bad" style="width:92.7%"></div></div><span class="v">93%</span></div>
+      <div class="bar"><span>Coarser holdings only</span><div class="t"><div class="f bad" style="width:82.6%"></div></div><span class="v">83%</span></div>
+      <div class="bar"><span>Each client gets their own safe format</span><div class="t"><div class="f warn" style="width:21%"></div></div><span class="v">21%</span></div>
+      <div class="bar"><span>One format for every client</span><div class="t"><div class="f ok" style="width:3%"></div></div><span class="v">3%</span></div>
+    </div>
+    <div class="grid3">
+      <div class="card ok"><b>Why it works</b><p class="muted">The format is the most useful one that keeps every client in a crowd of 10+ of the firm's own clients: age range, wealth bracket, largest sector, has dependents. Clients who would still stand out get a generic brief.</p></div>
+      <div class="card warn"><b>What it costs</b><p class="muted">About half the brief's agenda detail. Gemini's judge scores a similar one-format brief 2.13 vs. 2.60 of 5; a Gemini linker drops from 96% to 0% (it answers "none").</p></div>
+      <div class="card bad"><b>Per-client choice fails</b><p class="muted">If each client gets their own format, the format itself gives them away: 56% of clients end up below 10 within the firm.</p></div>
+    </div>
+    <p class="src">Source: LINKING_DEFENSE.md (Rishika). Script attacker; chance is 0.1%. The model checks used a slightly different format (age range, wealth bracket, goal). Zero data retention remains the first choice, since it removes the logs without touching the brief.</p>
   </div>
 </section>
 
@@ -480,7 +501,21 @@ Goal: income + legacy</div></div>
     </div>
     <p class="lead">A rule of "never store client facts" brought recognition down to chance, but 8 of 120 stored "general lessons" still described a specific client's portfolio.</p>
     <div class="how"><b>How</b><span>30 clients × 4 quarters, a different task each time</span><i>→</i><span>the agent keeps 80-word notes and must say which note is this client</span><i>→</i><span>we score its picks and what its notes reveal</span></div>
-    <p class="src">Source: MEMORY_AGENT.md. Gemini agent, 30 clients, 4 quarters, a different task each quarter. Rerun after the portfolio-mix fix (PR #9); 6 of the 30 clients hold only cash.</p>
+    <p class="src">Source: MEMORY_AGENT.md. Gemini agent, 30 clients, 4 quarters, a different task each quarter. Rerun after the portfolio-mix fix (PR #9); 6 of the 30 clients hold only cash. Crowd sizes here predate the sector-mix fix, so the 33% is likely an underestimate.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Defense: firm-held memory">
+  <div class="inner">
+    <span class="part">Result 8 · a defense</span>
+    <h2>Let the firm look up the client's note, and keep only general lessons in it</h2>
+    <div class="grid3">
+      <div class="card ok"><div class="stat ok">47% → 0%</div><p>mix-ups when the firm's system, which knows who the client is, hands the agent that client's note instead of letting it guess. No client ever sees another's note.</p></div>
+      <div class="card bad"><div class="stat bad">90%</div><p>of notes held exact assets by quarter 4 under a "keep what helps" rule. Correct memory becomes an accurate profile that rides along with every request.</p></div>
+      <div class="card ok"><div class="stat ok">1 of 120</div><p>notes kept client detail with firm lookup plus "general lessons only": no mix-ups, and requests no more identifying than one session.</p></div>
+    </div>
+    <p class="lead">If the assistant needs client facts across sessions, keep them in the firm's system and send them through the same policy and crowd check as everything else.</p>
+    <p class="src">Source: MEMORY_AGENT.md (Rishika). Gemini agent, 30 clients, 4 quarters. 0% mix-ups follows from the design; the measured part is what the notes then accumulate. Whether lessons-only notes improve answers was not measured.</p>
   </div>
 </section>
 
@@ -526,6 +561,23 @@ Goal: income + legacy</div></div>
   </div>
 </section>
 
+<section class="slide" data-title="The answer">
+  <div class="inner">
+    <span class="part">The answer</span>
+    <h2>Can an AI get client context without exposing client data? Yes, with conditions</h2>
+    <div class="grid3">
+      <div class="card ok"><h3>Yes: one request at a time, against an outsider</h3>
+        <p>The adaptive policy with a running tally keeps <b>every</b> client in a crowd of 10+ of 978K people, even after 12 requests, at about 3% less usefulness (9% on the data-heavy tasks). Answers score 2.99 of 5 vs. 1.49 with no data.</p></div>
+      <div class="card warn"><h3>Only with the right architecture: over time</h3>
+        <p>Logged sessions link 93% of the time. One brief format for everyone (3%) or zero data retention stops it. Memory is safe only if the firm looks up the note and it holds general lessons.</p></div>
+      <div class="card bad"><h3>Not by masking or fixed rules</h3>
+        <p>Masking names leaves 98.4% unique. Fixed task policies leave up to 30% identifiable per request and 52% after 12. Inside the firm, almost any brief identifies the client.</p></div>
+    </div>
+    <p class="lead">The privacy guarantee comes from <b>counting</b> what is sent (the adaptive policy, the tally, the firm-wide format), not from hiding names. What it costs is detail: briefs keep their direction but lose specifics.</p>
+    <p class="src">All on public data; LPL's wealthier clients are rarer and easier to identify, so the crowd floor should be checked against LPL's own book.</p>
+  </div>
+</section>
+
 <section class="slide" data-title="Scorecard">
   <div class="inner">
     <span class="part">Summary</span>
@@ -534,7 +586,7 @@ Goal: income + legacy</div></div>
       <div class="card ok"><h3>Works</h3>
         <ul>
           <li>Separate storage and session codes: every key attack blocked</li>
-          <li>Per-request minimization against the general population</li>
+          <li>Adaptive policy + tally against the general population: 0% identifiable after 12 requests</li>
           <li>Link guard against smuggled names</li>
           <li>Hiding tickers stops employer guessing</li>
         </ul></div>
@@ -542,17 +594,18 @@ Goal: income + legacy</div></div>
         <ul>
           <li>Usefulness: 2.99 of 5, far better than no data, short of full context</li>
           <li>PII detection: 100% in known formats, 46% in third-party documents</li>
-          <li>Memory rules lower exposure but still leak</li>
+          <li>Session linking: stopped by one brief format (3%), at about half the brief's detail</li>
+          <li>Memory: safe with firm lookup and lessons-only notes</li>
         </ul></div>
       <div class="card bad"><h3>Not yet</h3>
         <ul>
           <li>Protection against people inside the firm</li>
-          <li>Linking a client's sessions over time</li>
+          <li>Fixed task policies: up to 30% identifiable per request</li>
           <li>Misspelled names and towns typed in chat</li>
           <li>The meeting-brief trade-off</li>
         </ul></div>
     </div>
-    <p class="muted">Fixed during the project: household details now count toward k; the link guard is on by default; answer quality is graded by a separate model against a no-data baseline.</p>
+    <p class="muted">Fixed during the project: household details and the full sector mix now count toward k; the link guard is on by default; answer quality is graded by a separate model against a no-data baseline.</p>
   </div>
 </section>
 
@@ -563,10 +616,11 @@ Goal: income + legacy</div></div>
     <ol>
       <li><b>Run the privacy layer inside LPL</b> and measure k against LPL's own client base, not the general population.</li>
       <li><b>Send nothing when the request doesn't need client data</b>, which is the majority of requests.</li>
-      <li><b>Agree zero data retention with the AI provider</b>, and send a client's stable profile only when the task needs it; logs are what make linking possible.</li>
+      <li><b>Use the adaptive policy with a running tally, not fixed task policies</b>; it is what keeps every client hidden.</li>
+      <li><b>Agree zero data retention with the AI provider</b>; logs are what make linking possible. Where logs must be kept, use one brief format for every client.</li>
       <li><b>Never send exact tickers, balances or transaction lines by default</b>; use ranges, sector mixes and monthly totals.</li>
       <li><b>Treat meeting briefs as a special case</b>: let the advisor approve extra detail, or summarize locally before anything leaves.</li>
-      <li><b>Don't give the assistant per-client memory</b> without strict rules and automated checks.</li>
+      <li><b>Keep memory in the firm's system</b>: the firm looks up the client's note, and notes hold general lessons only.</li>
       <li><b>Strengthen detection for chat:</b> fuzzy name matching, town names, and a model-based detector, plus a warning when the AI asks for identifying details.</li>
     </ol>
   </div>
