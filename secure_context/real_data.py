@@ -32,7 +32,7 @@ import numpy as np
 import pandas as pd
 from faker import Faker
 
-from .data import REGION, SINGLE_STOCKS, Client, Holding, _Builder, holdings_summary
+from .data import REGION, SINGLE_STOCKS, Client, Holding, _Builder, holdings_summary, sector_mix_key
 
 _ROOT = Path(__file__).resolve().parents[1]
 DATA = _ROOT / "data" / "processed" if (_ROOT / "data" / "processed" / "acs_persons.csv.gz").exists() \
@@ -199,6 +199,13 @@ def build_directory(acs: pd.DataFrame, scf: pd.DataFrame, seed: int = 7) -> pd.D
     acs["largest_group"] = np.where(gnames[gi] == "single", sec, gnames[gi])
     acs["largest_group_weight"] = gmat[np.arange(len(acs)), gi]
     acs["single_sector"], acs["single_ticker"] = sec, tick
+    # the full sector mix a client with this portfolio would send; _holdings_for keeps the single
+    # stock only when it is the top position or more than 2% of assets, otherwise it stays in cash
+    keep = (top == 0) | (acs.sh_stock.values > .02)
+    w_one = np.where(keep, w_single, 0)
+    w_cash_mix = np.maximum(w_cash, 0) + np.where(keep, 0, w_single)
+    acs["sector_mix"] = [sector_mix_key({s: a, "Broad equity": b, "Fixed income": c, "Cash": d})
+                         for s, a, b, c, d in zip(sec, w_one, w_vti + w_vea, w_bnd, w_cash_mix)]
     acs["risk"] = np.where(acs.age >= 65, "Conservative", np.where(acs.age >= 45, "Moderate", "Aggressive"))
     acs["objective"] = np.where(acs.age >= 65, "Retirement", np.where(acs.age >= 45, "Wealth Accumulation", "Home Purchase"))
     acs["horizon"] = np.where(acs.age >= 65, "5 years", np.where(acs.age >= 45, "15 years", "25 years"))
@@ -331,7 +338,8 @@ def build_clients(directory: pd.DataFrame, adv: pd.DataFrame, n: int = 1000, see
     hs = directory.loc[[c.person_idx for c in clients]]
     for c, (_, row) in zip(clients, hs.iterrows()):
         s = holdings_summary(c.holdings)
-        for key in ("top_ticker", "top_weight", "top_group", "top_single", "largest_group", "largest_group_weight"):
+        for key in ("top_ticker", "top_weight", "top_group", "top_single", "largest_group", "largest_group_weight",
+                    "sector_mix"):
             directory.at[c.person_idx, key] = s[key]
         directory.at[c.person_idx, "risk"] = c.risk
         directory.at[c.person_idx, "objective"] = c.objective

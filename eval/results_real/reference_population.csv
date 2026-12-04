@@ -1,10 +1,10 @@
 task,reference,pct_k_lt_10,median_k
-meeting_prep,general population directory,0.006,11085.0
-meeting_prep,"firm client book (1,000)",0.591,8.0
-meeting_prep,one advisor's book (150),1.0,2.0
-concentration,general population directory,0.004,56420.0
-concentration,"firm client book (1,000)",0.113,129.0
-concentration,one advisor's book (150),0.3333333333333333,23.0
+meeting_prep,general population directory,0.252,81.5
+meeting_prep,"firm client book (1,000)",0.945,1.0
+meeting_prep,one advisor's book (150),1.0,1.0
+concentration,general population directory,0.071,1983.5
+concentration,"firm client book (1,000)",0.651,5.0
+concentration,one advisor's book (150),0.8333333333333334,2.0
 income_plan,general population directory,0.003,885.0
 income_plan,"firm client book (1,000)",0.807,3.0
 income_plan,one advisor's book (150),0.8266666666666667,1.0
