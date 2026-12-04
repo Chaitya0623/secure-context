@@ -1,0 +1,6 @@
+k_min,linked,utility_mean,sends_nothing,policy,utility_vs_full
+2,0.169,0.6609027777777778,0.143,"age=band, aum=bucket, holdings=sectors, objective=exact, liquidity=bucket",0.6609027777777778
+3,0.128,0.6028611111111111,0.151,"age=band, aum=bucket, household=has_dependents, objective=exact, liquidity=bucket",0.6028611111111111
+5,0.078,0.5423194444444445,0.166,"age=band, aum=bucket, objective=exact, liquidity=bucket",0.5423194444444445
+10,0.03,0.5077152777777778,0.126,"age=band, aum=bucket, holdings=sectors, household=has_dependents",0.5077152777777778
+20,0.011,0.4414861111111111,0.157,"age=band, aum=bucket, holdings=sectors",0.4414861111111111

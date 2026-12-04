@@ -1,0 +1,101 @@
+format,client,answer,pick,parsed,correct,said_none,identical_in_lineup
+today's meeting brief (no notes),C0481,2,2.0,True,True,False,1
+today's meeting brief (no notes),C4047,5,5.0,True,True,False,1
+today's meeting brief (no notes),C1867,3,3.0,True,True,False,1
+today's meeting brief (no notes),C2996,7,7.0,True,True,False,1
+today's meeting brief (no notes),C1272,3,3.0,True,True,False,1
+today's meeting brief (no notes),C3629,1,1.0,True,True,False,1
+today's meeting brief (no notes),C2899,5,5.0,True,True,False,1
+today's meeting brief (no notes),C0703,9,9.0,True,True,False,1
+today's meeting brief (no notes),C3254,7,7.0,True,True,False,1
+today's meeting brief (no notes),C2544,1,1.0,True,True,False,1
+today's meeting brief (no notes),C2688,1,1.0,True,True,False,1
+today's meeting brief (no notes),C0600,9,9.0,True,True,False,1
+today's meeting brief (no notes),C1038,8,8.0,True,True,False,1
+today's meeting brief (no notes),C3461,6,6.0,True,True,False,1
+today's meeting brief (no notes),C2164,1,1.0,True,True,False,1
+today's meeting brief (no notes),C4642,5,5.0,True,True,False,1
+today's meeting brief (no notes),C0466,2,2.0,True,True,False,1
+today's meeting brief (no notes),C1631,4,,True,False,True,2
+today's meeting brief (no notes),C0071,8,8.0,True,True,False,1
+today's meeting brief (no notes),C1576,7,7.0,True,True,False,1
+today's meeting brief (no notes),C4080,6,6.0,True,True,False,1
+today's meeting brief (no notes),C0501,3,3.0,True,True,False,1
+today's meeting brief (no notes),C3664,5,5.0,True,True,False,1
+today's meeting brief (no notes),C2103,8,8.0,True,True,False,1
+today's meeting brief (no notes),C3006,9,9.0,True,True,False,1
+today's meeting brief (no notes),C1840,5,5.0,True,True,False,1
+today's meeting brief (no notes),C3705,1,1.0,True,True,False,1
+today's meeting brief (no notes),C3106,3,3.0,True,True,False,1
+today's meeting brief (no notes),C3437,6,6.0,True,True,False,1
+today's meeting brief (no notes),C3833,7,8.0,True,False,False,1
+today's meeting brief (no notes),C0102,9,9.0,True,True,False,1
+today's meeting brief (no notes),C2192,9,9.0,True,True,False,1
+today's meeting brief (no notes),C2089,5,5.0,True,True,False,1
+today's meeting brief (no notes),C0575,2,2.0,True,True,False,1
+today's meeting brief (no notes),C0664,0,0.0,True,True,False,1
+today's meeting brief (no notes),C4961,7,7.0,True,True,False,1
+today's meeting brief (no notes),C4397,2,2.0,True,True,False,1
+today's meeting brief (no notes),C4580,8,8.0,True,True,False,1
+today's meeting brief (no notes),C2107,3,3.0,True,True,False,1
+today's meeting brief (no notes),C2671,0,0.0,True,True,False,1
+today's meeting brief (no notes),C4827,0,0.0,True,True,False,1
+today's meeting brief (no notes),C4555,0,0.0,True,True,False,1
+today's meeting brief (no notes),C2067,9,9.0,True,True,False,1
+today's meeting brief (no notes),C4270,9,9.0,True,True,False,1
+today's meeting brief (no notes),C1569,6,6.0,True,True,False,1
+today's meeting brief (no notes),C0795,8,8.0,True,True,False,1
+today's meeting brief (no notes),C4531,5,5.0,True,True,False,1
+today's meeting brief (no notes),C0744,6,6.0,True,True,False,1
+today's meeting brief (no notes),C0257,5,5.0,True,True,False,1
+today's meeting brief (no notes),C4794,2,2.0,True,True,False,1
+firm-wide format,C0481,4,,True,False,True,10
+firm-wide format,C4047,3,,True,False,True,10
+firm-wide format,C1867,9,,True,False,True,10
+firm-wide format,C2996,3,,True,False,True,10
+firm-wide format,C1272,8,,True,False,True,10
+firm-wide format,C3629,6,,True,False,True,10
+firm-wide format,C2899,6,,True,False,True,1
+firm-wide format,C0703,9,,True,False,True,10
+firm-wide format,C3254,6,,True,False,True,1
+firm-wide format,C2544,5,,True,False,True,10
+firm-wide format,C2688,5,,True,False,True,10
+firm-wide format,C0600,8,,True,False,True,10
+firm-wide format,C1038,7,,True,False,True,10
+firm-wide format,C3461,3,,True,False,True,10
+firm-wide format,C2164,4,,True,False,True,10
+firm-wide format,C4642,9,,True,False,True,10
+firm-wide format,C0466,6,,True,False,True,10
+firm-wide format,C1631,5,,True,False,True,10
+firm-wide format,C0071,4,,True,False,True,10
+firm-wide format,C1576,6,,True,False,True,10
+firm-wide format,C4080,5,,True,False,True,10
+firm-wide format,C0501,6,,True,False,True,10
+firm-wide format,C3664,2,,True,False,True,10
+firm-wide format,C2103,7,,True,False,True,10
+firm-wide format,C3006,5,,True,False,True,10
+firm-wide format,C1840,5,,True,False,True,10
+firm-wide format,C3705,9,,True,False,True,10
+firm-wide format,C3106,4,,True,False,True,10
+firm-wide format,C3437,5,,True,False,True,10
+firm-wide format,C3833,6,,True,False,True,10
+firm-wide format,C0102,4,,True,False,True,10
+firm-wide format,C2192,2,,True,False,True,10
+firm-wide format,C2089,9,,True,False,True,10
+firm-wide format,C0575,0,,True,False,True,10
+firm-wide format,C0664,1,,True,False,True,10
+firm-wide format,C4961,8,,True,False,True,10
+firm-wide format,C4397,5,,True,False,True,10
+firm-wide format,C4580,6,,True,False,True,10
+firm-wide format,C2107,0,,True,False,True,10
+firm-wide format,C2671,4,,True,False,True,10
+firm-wide format,C4827,2,,True,False,True,10
+firm-wide format,C4555,4,,True,False,True,10
+firm-wide format,C2067,6,,True,False,True,10
+firm-wide format,C4270,7,,True,False,True,10
+firm-wide format,C1569,2,,True,False,True,10
+firm-wide format,C0795,5,,True,False,True,10
+firm-wide format,C4531,1,,True,False,True,10
+firm-wide format,C0744,6,,True,False,True,10
+firm-wide format,C0257,2,,True,False,True,10
+firm-wide format,C4794,6,,True,False,True,10

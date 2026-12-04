@@ -1,0 +1,13 @@
+check,condition,value
+quality,full,5.0
+quality,default,2.6
+quality,"today, no notes",2.6
+quality,firm-wide format,2.1333333333333333
+"model linker, lookalike lineup of 10",today's meeting brief (no notes),0.96
+lineup contexts identical to the target's,today's meeting brief (no notes),1.02
+model said NONE,today's meeting brief (no notes),0.02
+unparsed,today's meeting brief (no notes),0.0
+"model linker, lookalike lineup of 10",firm-wide format,0.0
+lineup contexts identical to the target's,firm-wide format,9.64
+model said NONE,firm-wide format,1.0
+unparsed,firm-wide format,0.0
